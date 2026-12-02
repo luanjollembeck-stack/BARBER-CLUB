@@ -18,7 +18,6 @@ export default function AuthPage() {
   return (
     <div className="flex flex-col items-center justify-center h-screen">
       <div className="flex items-center gap-2">
-        <MdOutlinePets size={24} color="text-green-light" />
         <h2 className="text-[20px] font-black text-green">pet</h2>
         <h2 className="text-[20px] font-black text-orange-primary">care</h2>
       </div>
