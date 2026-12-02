@@ -1,80 +1,137 @@
+
 import { useState } from "react";
 import type { FormEvent } from "react";
 
 import { useLogin } from "../hooks/use-login";
 
+import { FaRegEye } from "react-icons/fa";
+import { FaRegEyeSlash } from "react-icons/fa";
+
 export default function AuthPage() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
+  const [mostrarSenha, setMostrarSenha] = useState(false);
 
   const { mutate: login, isPending, error } = useLogin();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
     login({ email, senha });
   }
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen">
-      <div className="flex items-center gap-2">
-        <h2 className="text-[20px] font-black text-green">pet</h2>
-        <h2 className="text-[20px] font-black text-orange-primary">care</h2>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#111111] px-4 py-10">
+
+      {/* Logo */}
+      <div className="flex items-center gap-1">
+        <h2 className="text-3xl font-black tracking-[0.2em] text-[#E8DFD0]">
+          BARBER
+        </h2>
+        <h2 className="text-3xl font-black tracking-[0.2em] text-[#C6A15B]">
+          CLUB
+        </h2>
       </div>
 
-      <div className="text-center mt-10">
-        <p className="text-green text-3xl font-bold mb-4">
-          Entrar na sua conta
+      <div className="mt-3 h-[2px] w-20 rounded-full bg-[#C6A15B]" />
+
+      {/* Título */}
+      <div className="mb-8 mt-10 text-center">
+        <p className="mb-3 text-3xl font-bold tracking-wide text-[#C6A15B]">
+          Bem-vindo de volta
         </p>
-        <p className="text-gray-dark mb-10">Acompanhe a rotina do seu pet</p>
+
+        <p className="text-sm text-[#A39A8C]">
+          Entre na sua conta e aproveite nossos serviços.
+        </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="w-100 flex flex-col gap-4">
+      {/* Formulário */}
+      <form
+        onSubmit={handleSubmit}
+        className="flex w-full max-w-md flex-col gap-6 rounded-lg border border-[#C6A15B]/30 bg-[#1A1A1A] p-8 shadow-[0_15px_50px_rgba(0,0,0,0.5)]"
+      >
         <div className="flex-1">
-          <p className="text-green mb-1 font-medium text-sm">E-mail</p>
+          <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#C6A15B]">
+            E-mail
+          </label>
+
           <input
             type="email"
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="voce@email.com"
-            className="bg-primary border-b border-gray-light pb-3 w-full text-sm font-medium"
+            className="w-full rounded-md border border-[#44403A] bg-[#111111] px-4 py-3.5 text-sm text-[#E8DFD0] outline-none transition placeholder:text-[#77716A] focus:border-[#C6A15B] focus:ring-1 focus:ring-[#C6A15B]/30"
           />
         </div>
 
         <div className="flex-1">
-          <p className="text-green mb-1 font-medium text-sm">Senha</p>
-          <input
-            type="password"
-            required
-            value={senha}
-            onChange={(event) => setSenha(event.target.value)}
-            placeholder="Sua senha"
-            className="bg-primary border-b border-gray-light pb-3 w-full text-sm font-medium"
-          />
+          <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#C6A15B]">
+            Senha
+          </label>
+
+          <div className="relative">
+            <input
+              type={mostrarSenha ? "text" : "password"}
+              required
+              value={senha}
+              onChange={(event) => setSenha(event.target.value)}
+              placeholder="Sua senha"
+              className="w-full rounded-md border border-[#44403A] bg-[#111111] px-4 py-3.5 pr-12 text-sm text-[#E8DFD0] outline-none transition placeholder:text-[#77716A] focus:border-[#C6A15B] focus:ring-1 focus:ring-[#C6A15B]/30"
+            />
+
+            <button
+              type="button"
+              onClick={() => setMostrarSenha(!mostrarSenha)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm text-[#C6A15B] transition hover:text-[#DDC18A]"
+            >
+              {mostrarSenha ? <FaRegEyeSlash size={20} /> : <FaRegEye size={20} />}
+            </button>
+          </div>
         </div>
 
+        {/* Erro */}
         {error && (
-          <p className="text-orange-primary text-sm font-medium">
-            E-mail ou senha invalidos.
+          <p className="text-sm font-medium text-red-400">
+            E-mail ou senha inválidos.
           </p>
         )}
 
+        {/* Botão */}
         <button
           type="submit"
           disabled={isPending}
-          className="bg-green-dark mt-10 text-white cursor-pointer shadow-brand transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_20px_rgba(21,50,41,0.22)] font-semibold rounded-full py-3 w-full disabled:opacity-60"
+          className="mt-2 w-full cursor-pointer rounded-md bg-[#C6A15B] py-3.5 text-sm font-black tracking-[0.2em] text-[#111111] transition duration-300 hover:bg-[#DDC18A] hover:shadow-[0_0_20px_rgba(198,161,91,0.2)] disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {isPending ? "Entrando..." : "Entrar"}
+          {isPending ? "ENTRANDO..." : "ENTRAR"}
         </button>
+
+        <p className="text-center text-[10px] uppercase tracking-[0.2em] text-[#77716A]">
+          Tradição • Estilo • Qualidade
+        </p>
       </form>
 
-      <div className="flex items-center gap-1 mt-6 text-sm">
-        <p className="text-gray-dark">Ainda não tem conta?</p>
-        <a href="" className="text-green underline font-medium">
-          Cadastre-seu pet
+      {/* Cadastro */}
+      <div className="mt-8 flex items-center gap-1 text-sm">
+        <p className="text-[#A39A8C]">
+          Ainda não tem conta?
+        </p>
+
+        <a
+          href="/cadastro"
+          className="rounded-sm font-bold text-[#C6A15B] underline underline-offset-4 transition hover:text-[#DDC18A]"
+        >
+          Cadastre-se
         </a>
       </div>
+
+      {/* Voltar */}
+      <a
+        href="http://localhost:5173"
+        className="mt-6 rounded-sm text-xs uppercase tracking-widest text-[#77716A] transition hover:text-[#C6A15B]"
+      >
+        ← Voltar para a página inicial
+      </a>
     </div>
   );
 }

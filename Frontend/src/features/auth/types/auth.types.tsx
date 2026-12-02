@@ -9,3 +9,10 @@ export interface Session {
   id_cargo: string;
   token: string;
 }
+
+export interface RegisterCredentials {
+  nome: string;
+  telefone: string;
+  email: string;
+  senha: string;
+}
