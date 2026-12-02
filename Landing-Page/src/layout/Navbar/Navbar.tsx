@@ -39,7 +39,7 @@ export default function Navbar() {
         {/* Botões desktop */}
         <div className="hidden items-center gap-3 md:flex">
           <a
-            href="/login"
+            href="http://localhost:5175/login"
             className="rounded-md border border-[#C6A15B] px-5 py-2 text-sm transition-colors hover:bg-[#C6A15B] hover:text-black"
           >
             Login
