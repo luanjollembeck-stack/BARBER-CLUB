@@ -5,9 +5,9 @@ export default function Navbar() {
 
   const links = [
     { name: "Início", href: "#inicio" },
-    { name: "Serviços", href: "#servicos" },
+    { name: "Serviços", href: "#servicos  " },
     { name: "Sobre", href: "#sobre" },
-    { name: "Planos", href: "#planos" },
+    { name: "Planos", href: "http://localhost:5174/planos" },
     { name: "Contato", href: "#contato" },
   ];
 
@@ -39,14 +39,14 @@ export default function Navbar() {
         {/* Botões desktop */}
         <div className="hidden items-center gap-3 md:flex">
           <a
-            href="http://localhost:5175/login"
+            href="http://localhost:5174/login"
             className="rounded-md border border-[#C6A15B] px-5 py-2 text-sm transition-colors hover:bg-[#C6A15B] hover:text-black"
           >
             Login
           </a>
 
           <a
-            href="/cadastro"
+            href="http://localhost:5174/cadastro"
             className="rounded-md bg-[#C6A15B] px-5 py-2 text-sm font-semibold text-black transition-colors hover:bg-[#b18b48]"
           >
             Cadastro
