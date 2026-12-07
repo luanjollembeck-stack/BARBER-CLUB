@@ -51,7 +51,7 @@ export default function ServicosPage() {
           BARBER CLUB
         </Link>
 
-        <Link to="http://localhost:5173" className="text-sm transition hover:text-[#C6A15B]">
+        <Link to="https://barber-club-zeta.vercel.app/" className="text-sm transition hover:text-[#C6A15B]">
           Voltar ao início
         </Link>
       </nav>

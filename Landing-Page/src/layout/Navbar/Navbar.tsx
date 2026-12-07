@@ -7,7 +7,7 @@ export default function Navbar() {
     { name: "Início", href: "#inicio" },
     { name: "Serviços", href: "#servicos  " },
     { name: "Sobre", href: "#sobre" },
-    { name: "Planos", href: "http://localhost:5174/planos" },
+    { name: "Planos", href: "https://barber-club-h17z.vercel.app/planos" },
     { name: "Contato", href: "#contato" },
   ];
 
@@ -39,14 +39,14 @@ export default function Navbar() {
         {/* Botões desktop */}
         <div className="hidden items-center gap-3 md:flex">
           <a
-            href="http://localhost:5174/login"
+            href="https://barber-club-h17z.vercel.app/login"
             className="rounded-md border border-[#C6A15B] px-5 py-2 text-sm transition-colors hover:bg-[#C6A15B] hover:text-black"
           >
             Login
           </a>
 
           <a
-            href="http://localhost:5174/cadastro"
+            href="https://barber-club-h17z.vercel.app/cadastro"
             className="rounded-md bg-[#C6A15B] px-5 py-2 text-sm font-semibold text-black transition-colors hover:bg-[#b18b48]"
           >
             Cadastro

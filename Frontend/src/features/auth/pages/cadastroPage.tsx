@@ -224,7 +224,7 @@ export default function RegisterPage() {
 
             {/* Voltar */}
             <a
-                href="http://localhost:5173"
+                href="https://barber-club-zeta.vercel.app/"
                 className="mt-6 text-xs uppercase tracking-widest text-[#77716A] transition hover:text-[#C6A15B]"
             >
                 ← Voltar para a página inicial

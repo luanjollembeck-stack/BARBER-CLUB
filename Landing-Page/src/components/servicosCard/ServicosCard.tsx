@@ -43,7 +43,7 @@ export default function CardServico({
           </span>
 
           <a
-            href="http://localhost:5174/servicos"
+            href="https://barber-club-h17z.vercel.app/servicos"
             className="rounded-md bg-[#C6A15B] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#ddbd7d]"
           >
             Agendar
