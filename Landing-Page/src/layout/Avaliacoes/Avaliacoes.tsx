@@ -73,7 +73,6 @@ export default function Avaliacoes() {
             <CardAvaliacao
               key={item.nome}
               nome={item.nome}
-              avaliacao={item.avaliacao}
               comentario={item.comentario}
             />
           ))}

@@ -1,13 +1,11 @@
 
 type CardAvaliacaoProps = {
   nome: string;
-  avaliacao: string;
   comentario: string;
 };
 
 export default function avaliacoesCard({
   nome,
-  avaliacao,
   comentario,
 }: CardAvaliacaoProps) {
   return (
