@@ -1,91 +1,27 @@
 import { knex } from "../database/knex.js";
+import type { Plano, CriarPlano } from "../types/planos.types.js";
 
-import type {
-  CriarPlano,
-  CriarAssinatura,
-} from "../types/planos.types.js";
-
-export class PlanosRepository {
-
-  // =============== PLANOS ===============
-
-  async getPlanos() {
-    return knex("planos")
-      .where({ ativo: true })
-      .orderBy("preco");
+class PlanosRepository {
+  async getAll(): Promise<Plano[]> {
+    return await knex("planos").where({ ativo: true }).select("*");
   }
 
-  async getPlanoById(id: string) {
-    return knex("planos")
-      .where({ id_plano: id })
-      .first();
+  async getById(id: string): Promise<Plano[]> {
+    return await knex("planos").where({ id_plano: id }).select("*");
   }
 
-  async criarPlano(data: CriarPlano) {
-    const [plano] = await knex("planos")
-      .insert(data)
-      .returning("*");
+  async create(dados: CriarPlano): Promise<Plano> {
+    const [plano] = await knex("planos").insert(dados).returning("*");
+    if (!plano) throw new Error("O banco não retornou o plano cadastrado");
     return plano;
   }
 
-  async inativarPlano(id: string) {
-    const [plano] = await knex("planos")
+  async inativarPlano(id: string): Promise<boolean> {
+    const quantidade = await knex("planos")
       .where({ id_plano: id })
-      .update({ ativo: false })
-      .returning("*");
-    return plano;
-  }
+      .update({ ativo: false });
 
-  // =============== ASSINATURAS ===============
-
-  async getAssinaturas() {
-    return knex("assinaturas")
-      .orderBy("criado_em", "desc");
-  }
-
-  async getAssinaturaById(id: string) {
-    return knex("assinaturas")
-      .where({ id_assinatura: id })
-      .first();
-  }
-
-  async getAssinaturasByCliente(id_cliente: string) {
-    return knex("assinaturas")
-      .where({ id_cliente })
-      .orderBy("criado_em", "desc");
-  }
-
-  async criarAssinatura(data: CriarAssinatura) {
-    const [assinatura] = await knex("assinaturas")
-      .insert({
-        ...data,
-        status: "pendente",
-      })
-      .returning("*");
-    return assinatura;
-  }
-
-  async atualizarStatus(
-    id: string,
-    status: "ativa" | "pendente" | "cancelada" | "expirada",
-  ) {
-    const [assinatura] = await knex("assinaturas")
-      .where({ id_assinatura: id })
-      .update({ status })
-      .returning("*");
-
-    return assinatura;
-  }
-
-  async atualizarRenovacao(
-    id: string,
-    renovacao_automatica: boolean,
-  ) {
-    const [assinatura] = await knex("assinaturas")
-      .where({ id_assinatura: id })
-      .update({ renovacao_automatica })
-      .returning("*");
-    return assinatura;
+    return quantidade > 0;
   }
 }
 

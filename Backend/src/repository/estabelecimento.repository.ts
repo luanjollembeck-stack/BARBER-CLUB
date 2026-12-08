@@ -1,39 +1,36 @@
 import { knex } from "../database/knex.js";
 import type {
-    CriarEstabelecimento,
-    AtualizarEstabelecimento,
-} from "../types/estabelecimento.types.js";
+  Estabelecimento,
+  CriarEstabelecimento
+} from "../types/estabelecimento,types.js";
 
-export class EstabelecimentoRepository {
+class EstabelecimentoRepository {
+  async getAll(): Promise<Estabelecimento[]> {
+    return await knex("estabelecimento").select("*");
+  }
 
-    async get() {
-        return knex("estabelecimento").first();
-    }
+  async getById(id: string): Promise<Estabelecimento[]> {
+    return await knex("estabelecimento")
+      .where({ id_estabelecimento: id })
+      .select("*");
+  }
 
-    async getById(id: string) {
-        return knex("estabelecimento")
-            .where({ id_estabelecimento: id })
-            .first();
-    }
+  async create(dados: CriarEstabelecimento): Promise<Estabelecimento> {
+    const [estabelecimento] = await knex("estabelecimento")
+      .insert(dados)
+      .returning("*");
 
-    async criar(data: CriarEstabelecimento) {
-        const [estabelecimento] = await knex("estabelecimento")
-            .insert(data)
-            .returning("*");
-        return estabelecimento;
-    }
+    if (!estabelecimento) throw new Error("O banco não retornou o estabelecimento cadastrado");
+    return estabelecimento;
+  }
 
-    async atualizar(
-        id: string,
-        data: AtualizarEstabelecimento,
-    ) {
-        const [estabelecimento] = await knex("estabelecimento")
-            .where({ id_estabelecimento: id })
-            .update(data)
-            .returning("*");
-        return estabelecimento;
-    }
+  async update(id: string, dados: Partial<CriarEstabelecimento>): Promise<boolean> {
+    const quantidade = await knex("estabelecimento")
+      .where({ id_estabelecimento: id })
+      .update(dados);
+
+    return quantidade > 0;
+  }
 }
 
-export const estabelecimentoRepository =
-    new EstabelecimentoRepository();
+export const estabelecimentoRepository = new EstabelecimentoRepository();
