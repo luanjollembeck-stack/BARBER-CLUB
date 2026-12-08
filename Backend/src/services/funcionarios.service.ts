@@ -1,55 +1,22 @@
-
 import { funcionariosRepository } from "../repository/funcionarios.repository.js";
-
-import type { CriarFuncionario, CriarHorario, CriarPresenca } from "../types/funcionarios.types.js";
+import type { CriarFuncionario } from "../types/funcionarios.types.js";
 
 class FuncionariosService {
+  async getAll() {
+    return await funcionariosRepository.getAll();
+  }
 
-    // FUNCIONARIOS
+  async getById(id: string) {
+    return await funcionariosRepository.getById(id);
+  }
 
-    async getAll() {
-        return await funcionariosRepository.getAll();
-    }
+  async create(dados: CriarFuncionario) {
+    return await funcionariosRepository.create(dados);
+  }
 
-    async getById(id: string) {
-        return await funcionariosRepository.getById(id);
-    }
-
-    async create(dados: CriarFuncionario) {
-        return await funcionariosRepository.create(dados);
-    }
-
-    async inativarFuncionario(id: string) {
-        return await funcionariosRepository.inativarFuncionario(id);
-    }
-
-    // HORARIOS
-
-    async getHorarios() {
-        return await funcionariosRepository.getHorarios();
-    }
-
-    async createHorario(dados: CriarHorario) {
-        return await funcionariosRepository.createHorario(dados);
-    }
-
-    async inativarHorario(id: string) {
-        return await funcionariosRepository.inativarHorario(id);
-    }
-
-    // PRESENCAS
-
-    async getPresencas() {
-        return await funcionariosRepository.getPresencas();
-    }
-
-    async registrarEntrada(dados: CriarPresenca) {
-        return await funcionariosRepository.registrarEntrada(dados);
-    }
-
-    async registrarSaida(id: string) {
-        return await funcionariosRepository.registrarSaida(id);
-    }
+  async inativarFuncionario(id: string) {
+    return await funcionariosRepository.inativarFuncionario(id);
+  }
 }
 
 export const funcionariosService = new FuncionariosService();

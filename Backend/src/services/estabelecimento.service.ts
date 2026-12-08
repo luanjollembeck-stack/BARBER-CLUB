@@ -1,72 +1,22 @@
-import type {
-    CriarEstabelecimento,
-    AtualizarEstabelecimento,
-} from "../types/estabelecimento.types.js";
-import {
-    estabelecimentoRepository,
-} from "../repository/estabelecimento.repository.js";
+import { estabelecimentoRepository } from "../repository/estabelecimento.repository.js";
+import type { CriarEstabelecimento } from "../types/estabelecimento,types.js";
 
-export class EstabelecimentoService {
+class EstabelecimentoService {
+  async getAll() {
+    return await estabelecimentoRepository.getAll();
+  }
 
-    async get() {
-        return estabelecimentoRepository.get();
-    }
+  async getById(id: string) {
+    return await estabelecimentoRepository.getById(id);
+  }
 
-    async getById(id: string) {
-        const estabelecimento =
-            await estabelecimentoRepository.getById(id);
-        if (!estabelecimento) {
-            throw new Error("Estabelecimento não encontrado");
-        }
-        return estabelecimento;
-    }
+  async create(dados: CriarEstabelecimento) {
+    return await estabelecimentoRepository.create(dados);
+  }
 
-    async criar(data: CriarEstabelecimento) {
-        if (!data.nome?.trim()) {
-            throw new Error("O nome do estabelecimento é obrigatório");
-        }
-        const existente = await estabelecimentoRepository.get();
-        if (existente) {
-            throw new Error("O estabelecimento já está cadastrado");
-        }
-        if (data.latitude !== undefined) {
-            if (data.latitude < -90 || data.latitude > 90) {
-                throw new Error("Latitude inválida");
-            }
-        }
-        if (data.longitude !== undefined) {
-            if (data.longitude < -180 || data.longitude > 180) {
-                throw new Error("Longitude inválida");
-            }
-        }
-        return estabelecimentoRepository.criar(data);
-    }
-
-    async atualizar(
-        id: string,
-        data: AtualizarEstabelecimento,
-    ) {
-        const estabelecimento =
-            await estabelecimentoRepository.getById(id);
-        if (!estabelecimento) {
-            throw new Error("Estabelecimento não encontrado");
-        }
-        if (data.nome !== undefined && !data.nome.trim()) {
-            throw new Error("O nome não pode estar vazio");
-        }
-        if (data.latitude !== undefined) {
-            if (data.latitude < -90 || data.latitude > 90) {
-                throw new Error("Latitude inválida");
-            }
-        }
-        if (data.longitude !== undefined) {
-            if (data.longitude < -180 || data.longitude > 180) {
-                throw new Error("Longitude inválida");
-            }
-        }
-        return estabelecimentoRepository.atualizar(id, data);
-    }
+  async update(id: string, dados: Partial<CriarEstabelecimento>) {
+    return await estabelecimentoRepository.update(id, dados);
+  }
 }
 
-export const estabelecimentoService =
-    new EstabelecimentoService();
+export const estabelecimentoService = new EstabelecimentoService();
