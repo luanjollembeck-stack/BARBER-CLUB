@@ -1,83 +1,42 @@
 import { type Request, type Response } from "express";
 import { clientesService } from "../services/clientes.service.js";
-import type { CriarCliente } from "../types/clientes.types.js";
 
 class ClientesController {
-
-  async get(_request: Request, response: Response) {
+  async getAll(request: Request, response: Response) {
     try {
-      const res = await clientesService.getAll();
-
-      return response.json(res);
-
+      const clientes = await clientesService.getAll();
+      return response.status(200).json(clientes);
     } catch (error) {
-      console.log(error);
-
-      return response.status(500).json({
-        error: "Erro interno"
-      });
+      return response.status(500).json({ message: "Erro ao buscar clientes" });
     }
   }
 
-  async post(
-    request: Request<{}, {}, CriarCliente>,
-    response: Response
-  ) {
+  async getById(request: Request<{id: string}>, response: Response) {
     try {
-      const dados = request.body;
+      const cliente = await clientesService.getById(request.params.id);
+      return response.status(200).json(cliente);
+    } catch (error) {
+      return response.status(500).json({ message: "Erro ao buscar cliente" });
+    }
+  }
 
-      const cliente = await clientesService.create(dados);
-
+  async post(request: Request, response: Response) {
+    try {
+      const cliente = await clientesService.create(request.body);
       return response.status(201).json(cliente);
-
     } catch (error) {
-      console.error(error);
-
-      return response.status(500).json({
-        error: "Erro interno"
-      });
+      return response.status(400).json({ message: "Erro ao cadastrar cliente" });
     }
   }
 
-  async getById(
-    request: Request<{ id: string }>,
-    response: Response
-  ) {
-    const { id } = request.params;
-
+  async inativar(request: Request<{id: string}>, response: Response) {
     try {
-      const res = await clientesService.getById(id);
-
-      return response.json(res);
-
+      const resultado = await clientesService.inativarCliente(request.params.id);
+      return response.status(200).json({ sucesso: resultado });
     } catch (error) {
-      console.error(error);
-
-      return response.status(500).json({
-        error: "Erro interno"
-      });
-    }
-  }
-
-  async patch(
-    request: Request<{ id: string }>,
-    response: Response
-  ) {
-    const { id } = request.params;
-
-    try {
-      const res = await clientesService.inativarCliente(id);
-
-      return response.json(res);
-
-    } catch (error) {
-      console.error(error);
-
-      return response.status(500).json({
-        error: "Erro interno"
-      });
+      return response.status(500).json({ message: "Erro ao inativar cliente" });
     }
   }
 }
 
-export const clienteController = new ClientesController();
+export const clientesController = new ClientesController();

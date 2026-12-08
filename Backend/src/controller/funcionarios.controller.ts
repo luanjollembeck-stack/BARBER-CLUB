@@ -1,162 +1,40 @@
 import { type Request, type Response } from "express";
 import { funcionariosService } from "../services/funcionarios.service.js";
-import type { CriarFuncionario, CriarHorario, CriarPresenca } from "../types/funcionarios.types.js";
 
 class FuncionariosController {
-
-    // FUNCIONARIOS
-    async get(_request: Request, response: Response) {
-        try {
-            const res = await funcionariosService.getAll();
-            return response.json(res);
-        } catch (error) {
-            console.log(error);
-            return response.status(500).json({
-                error: "Erro interno"
-            });
-        }
+  async getAll(request: Request, response: Response) {
+    try {
+      return response.status(200).json(await funcionariosService.getAll());
+    } catch (error) {
+      return response.status(500).json({ message: "Erro ao buscar funcionários" });
     }
+  }
 
-    async post(
-        request: Request<{}, {}, CriarFuncionario>,
-        response: Response
-    ) {
-        try {
-            const dados = request.body;
-            const funcionario = await funcionariosService.create(dados);
-            return response.status(201).json(funcionario);
-        } catch (error) {
-            console.error(error);
-            return response.status(500).json({
-                error: "Erro interno"
-            });
-        }
+  async getById(request: Request<{id: string}>, response: Response) {
+    try {
+      return response.status(200).json(await funcionariosService.getById(request.params.id));
+    } catch (error) {
+      return response.status(500).json({ message: "Erro ao buscar funcionário" });
     }
+  }
 
-    async getById(
-        request: Request<{ id: string }>,
-        response: Response
-    ) {
-        const { id } = request.params;
-        try {
-            const res = await funcionariosService.getById(id);
-            return response.json(res);
-        } catch (error) {
-            console.error(error);
-            return response.status(500).json({
-                error: "Erro interno"
-            });
-        }
+  async post(request: Request, response: Response) {
+    try {
+      const funcionario = await funcionariosService.create(request.body);
+      return response.status(201).json(funcionario);
+    } catch (error) {
+      return response.status(400).json({ message: "Erro ao cadastrar funcionário" });
     }
+  }
 
-    async patch(
-        request: Request<{ id: string }>,
-        response: Response
-    ) {
-        const { id } = request.params;
-        try {
-            const res = await funcionariosService.inativarFuncionario(id);
-            return response.json(res);
-        } catch (error) {
-            console.error(error);
-            return response.status(500).json({
-                error: "Erro interno"
-            });
-        }
+  async inativar(request: Request<{id: string}>, response: Response) {
+    try {
+      const resultado = await funcionariosService.inativarFuncionario(request.params.id);
+      return response.status(200).json({ sucesso: resultado });
+    } catch (error) {
+      return response.status(500).json({ message: "Erro ao inativar funcionário" });
     }
-
-    // HORARIOS
-
-    async getHorarios(_request: Request, response: Response) {
-        try {
-            const res = await funcionariosService.getHorarios();
-            return response.json(res);
-        } catch (error) {
-            console.error(error);
-            return response.status(500).json({
-                error: "Erro interno"
-            });
-        }
-    }
-
-    async postHorario(
-        request: Request<{}, {}, CriarHorario>,
-        response: Response
-    ) {
-        try {
-            const dados = request.body;
-            const horario = await funcionariosService.createHorario(dados);
-            return response.status(201).json(horario);
-
-        } catch (error) {
-            console.error(error);
-            return response.status(500).json({
-                error: "Erro interno"
-            });
-        }
-    }
-
-    async patchHorario(
-        request: Request<{ id: string }>,
-        response: Response
-    ) {
-        const { id } = request.params;
-        try {
-            const res = await funcionariosService.inativarHorario(id);
-            return response.json(res);
-        } catch (error) {
-            console.error(error);
-            return response.status(500).json({
-                error: "Erro interno"
-            });
-        }
-    }
-
-    // PRESENCAS
-
-    async getPresencas(_request: Request, response: Response) {
-        try {
-            const res = await funcionariosService.getPresencas();
-            return response.json(res);
-        } catch (error) {
-            console.error(error);
-            return response.status(500).json({
-                error: "Erro interno"
-            });
-        }
-    }
-
-    async postPresenca(
-        request: Request<{}, {}, CriarPresenca>,
-        response: Response
-    ) {
-        try {
-            const dados = request.body;
-            const presenca = await funcionariosService.registrarEntrada(dados);
-            return response.status(201).json(presenca);
-        } catch (error) {
-            console.error(error);
-            return response.status(500).json({
-                error: "Erro interno"
-            });
-        }
-    }
-
-    async patchPresenca(
-        request: Request<{ id: string }>,
-        response: Response
-    ) {
-        const { id } = request.params;
-        try {
-            const res = await funcionariosService.registrarSaida(id);
-            return response.json(res);
-        } catch (error) {
-            console.error(error);
-            return response.status(500).json({
-                error: "Erro interno"
-            });
-        }
-    }
+  }
 }
 
-export const funcionarioController = new FuncionariosController();
+export const funcionariosController = new FuncionariosController();

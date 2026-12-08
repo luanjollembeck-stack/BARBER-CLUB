@@ -1,83 +1,40 @@
 import { type Request, type Response } from "express";
 import { servicosService } from "../services/servicos.service.js";
-import type { CriarServico } from "../types/servicos.types.js";
 
 class ServicosController {
-
-  async get(_request: Request, response: Response) {
+  async getAll(request: Request, response: Response) {
     try {
-      const res = await servicosService.getAll();
-
-      return response.json(res);
-
+      return response.status(200).json(await servicosService.getAll());
     } catch (error) {
-      console.log(error);
-
-      return response.status(500).json({
-        error: "Erro interno"
-      });
+      return response.status(500).json({ message: "Erro ao buscar serviços" });
     }
   }
 
-  async post(
-    request: Request<{}, {}, CriarServico>,
-    response: Response
-  ) {
+  async getById(request: Request<{id: string}>, response: Response) {
     try {
-      const dados = request.body;
+      return response.status(200).json(await servicosService.getById(request.params.id));
+    } catch (error) {
+      return response.status(500).json({ message: "Erro ao buscar serviço" });
+    }
+  }
 
-      const servico = await servicosService.create(dados);
-
+  async post(request: Request, response: Response) {
+    try {
+      const servico = await servicosService.create(request.body);
       return response.status(201).json(servico);
-
     } catch (error) {
-      console.error(error);
-
-      return response.status(500).json({
-        error: "Erro interno"
-      });
+      return response.status(400).json({ message: "Erro ao cadastrar serviço" });
     }
   }
 
-  async getById(
-    request: Request<{ id: string }>,
-    response: Response
-  ) {
-    const { id } = request.params;
-
+  async inativar(request: Request<{id: string}>, response: Response) {
     try {
-      const res = await servicosService.getById(id);
-
-      return response.json(res);
-
+      const resultado = await servicosService.inativarServico(request.params.id);
+      return response.status(200).json({ sucesso: resultado });
     } catch (error) {
-      console.error(error);
-
-      return response.status(500).json({
-        error: "Erro interno"
-      });
-    }
-  }
-
-  async patch(
-    request: Request<{ id: string }>,
-    response: Response
-  ) {
-    const { id } = request.params;
-
-    try {
-      const res = await servicosService.inativarServico(id);
-
-      return response.json(res);
-
-    } catch (error) {
-      console.error(error);
-
-      return response.status(500).json({
-        error: "Erro interno"
-      });
+      return response.status(500).json({ message: "Erro ao inativar serviço" });
     }
   }
 }
 
-export const servicoController = new ServicosController();
+export const servicosController = new ServicosController();
