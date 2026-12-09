@@ -168,7 +168,7 @@ export default function PlanosPage() {
           </p>
 
           <Link
-            to="https://barber-club-zeta.vercel.app/"
+            to="http://localhost:5173"
             className="inline-block mt-3 text-[#C6A15B]
               hover:text-[#DDC18A] transition"
           >

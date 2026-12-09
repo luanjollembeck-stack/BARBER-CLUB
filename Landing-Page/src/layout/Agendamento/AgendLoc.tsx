@@ -29,7 +29,7 @@ export default function AgendaLoc() {
             </p>
 
             <a
-              href="https://wa.me/5548984678115"
+              href="http://wa.me/5548984678115"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-flex items-center gap-3 rounded-md bg-[#C6A15B] px-7 py-4 font-semibold text-black transition hover:bg-[#ddbd7d]"

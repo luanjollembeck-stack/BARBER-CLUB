@@ -127,7 +127,7 @@ export default function AuthPage() {
 
       {/* Voltar */}
       <a
-        href="https://barber-club-zeta.vercel.app/"
+        href="http://localhost:5473"
         className="mt-6 rounded-sm text-xs uppercase tracking-widest text-[#77716A] transition hover:text-[#C6A15B]"
       >
         ← Voltar para a página inicial
