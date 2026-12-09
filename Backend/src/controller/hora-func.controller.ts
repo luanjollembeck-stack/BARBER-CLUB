@@ -35,7 +35,7 @@ class HorariosFuncionariosController {
     }
   }
 
-  async inativar(request: Request<{id: string}>, response: Response) {
+  async inativarHorario(request: Request<{id: string}>, response: Response) {
     try {
       const resultado = await horariosFuncionariosService.inativarHorario(request.params.id);
       return response.status(200).json({ sucesso: resultado });

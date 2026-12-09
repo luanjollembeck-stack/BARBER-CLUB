@@ -1,13 +1,9 @@
 import { Router } from "express";
-import { usuarioController } from "../controller/usuarios.controller.js";
-import { Auth } from "../middleware/Auth.js";
+import { usuariosController } from "../controller/usuarios.controller.js";
 
-export const usuarioRouter = Router();
+export const usuariosRouter = Router();
 
-usuarioRouter.post("/login", usuarioController.login);
-
-// Rotas protegidas
-usuarioRouter.get("/", Auth, usuarioController.get);
-usuarioRouter.post("/", Auth, usuarioController.post);
-usuarioRouter.get("/:id", Auth, usuarioController.getById);
-usuarioRouter.patch("/:id", Auth, usuarioController.patch);
+usuariosRouter.get("/", usuariosController.getAll);
+usuariosRouter.get("/:id", usuariosController.getById);
+usuariosRouter.post("/", usuariosController.post);
+usuariosRouter.patch("/:id/inativar", usuariosController.inativarUsuario);

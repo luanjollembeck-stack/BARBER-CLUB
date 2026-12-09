@@ -3,7 +3,7 @@ import { estabelecimentoController } from "../controller/estabelecimento.control
 
 export const estabelecimentoRouter = Router();
 
-estabelecimentoRouter.get("/", estabelecimentoController.get,);
-estabelecimentoRouter.post("/", estabelecimentoController.post,);
-estabelecimentoRouter.get("/:id", estabelecimentoController.getById,);
-estabelecimentoRouter.patch("/:id", estabelecimentoController.patch,);
+estabelecimentoRouter.get("/", estabelecimentoController.getAll);
+estabelecimentoRouter.get("/:id", estabelecimentoController.getById);
+estabelecimentoRouter.post("/", estabelecimentoController.post);
+estabelecimentoRouter.patch("/:id", estabelecimentoController.update);

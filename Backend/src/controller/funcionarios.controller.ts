@@ -27,7 +27,7 @@ class FuncionariosController {
     }
   }
 
-  async inativar(request: Request<{id: string}>, response: Response) {
+  async inativarFuncionario(request: Request<{id: string}>, response: Response) {
     try {
       const resultado = await funcionariosService.inativarFuncionario(request.params.id);
       return response.status(200).json({ sucesso: resultado });

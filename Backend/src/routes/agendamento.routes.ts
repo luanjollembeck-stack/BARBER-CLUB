@@ -1,18 +1,11 @@
 import { Router } from "express";
-import { agendamentoController } from "../controller/agendamentos.controller.js";
-import {  Auth } from "../middleware/Auth.js";
-export const agendamentoRouter = Router();
+import { agendamentosController } from "../controller/agendamentos.controller.js";
 
-// AVALIAÇÕES
-agendamentoRouter.get("/avaliacoes", Auth, agendamentoController.getAvaliacoes);
-agendamentoRouter.post("/avaliacoes", Auth, agendamentoController.postAvaliacao);
+export const agendamentosRouter = Router();
 
-// SERVIÇOS DO AGENDAMENTO
-agendamentoRouter.get("/:id/servicos", Auth, agendamentoController.getServicos);
-agendamentoRouter.post("/:id/servicos", Auth, agendamentoController.postServico);
-
-// AGENDAMENTOS
-agendamentoRouter.get("/", Auth, agendamentoController.get);
-agendamentoRouter.post("/", Auth, agendamentoController.post);
-agendamentoRouter.get("/:id", Auth, agendamentoController.getById);
-agendamentoRouter.patch("/:id", Auth, agendamentoController.patch);
+agendamentosRouter.get("/", agendamentosController.getAll);
+agendamentosRouter.get("/:id", agendamentosController.getById);
+agendamentosRouter.get("/cliente/:id", agendamentosController.getByCliente);
+// agendamentosRouter.get("/funcionario/:id", agendamentosController.getByFuncionario);
+agendamentosRouter.post("/", agendamentosController.post);
+agendamentosRouter.patch("/:id/status", agendamentosController.atualizarStatus);

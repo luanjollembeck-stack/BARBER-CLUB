@@ -1,17 +1,10 @@
 import { Router } from "express";
-import { pagamentoController } from "../controller/pagamentos.controller.js";
+import { pagamentosController } from "../controller/pagamentos.controller.js";
 
-export const pagamentoRouter = Router();
+export const pagamentosRouter = Router();
 
-// FORMAS DE PAGAMENTO
-pagamentoRouter.get("/formas", pagamentoController.getFormas);
-pagamentoRouter.post("/formas", pagamentoController.postForma);
-pagamentoRouter.get("/formas/:id", pagamentoController.getFormaById);
-pagamentoRouter.patch("/formas/:id", pagamentoController.patchForma);
-
-// PAGAMENTOS
-pagamentoRouter.get("/venda/:id", pagamentoController.getByVenda);
-pagamentoRouter.get("/", pagamentoController.get);
-pagamentoRouter.post("/", pagamentoController.post);
-pagamentoRouter.get("/:id", pagamentoController.getById);
-pagamentoRouter.patch("/:id", pagamentoController.patch);
+pagamentosRouter.get("/", pagamentosController.getAll);
+pagamentosRouter.get("/:id", pagamentosController.getById);
+pagamentosRouter.get("/venda/:id", pagamentosController.getByVenda);
+pagamentosRouter.post("/", pagamentosController.post);
+pagamentosRouter.patch("/:id/status", pagamentosController.atualizarStatus);

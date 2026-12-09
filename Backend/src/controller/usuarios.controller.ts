@@ -29,7 +29,7 @@ class UsuariosController {
     }
   }
 
-  async inativar(request: Request<{id: string}>, response: Response) {
+  async inativarUsuario(request: Request<{id: string}>, response: Response) {
     try {
       const resultado = await usuariosService.inativarUsuario(request.params.id);
       return response.status(200).json({ sucesso: resultado });

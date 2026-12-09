@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { clienteController } from "../controller/clientes.controller.js";
+import { clientesController } from "../controller/clientes.controller.js";
 
-export const clienteRouter = Router();
+export const clientesRouter = Router();
 
-clienteRouter.get("/", clienteController.get);
-clienteRouter.post("/", clienteController.post);
-clienteRouter.get("/:id", clienteController.getById);
-clienteRouter.patch("/:id", clienteController.patch);
+clientesRouter.get("/", clientesController.getAll);
+clientesRouter.get("/:id", clientesController.getById);
+clientesRouter.post("/", clientesController.post);
+clientesRouter.patch("/:id/inativar", clientesController.inativarCliente);

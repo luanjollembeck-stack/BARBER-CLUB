@@ -29,7 +29,7 @@ class ClientesController {
     }
   }
 
-  async inativar(request: Request<{id: string}>, response: Response) {
+  async inativarCliente(request: Request<{id: string}>, response: Response) {
     try {
       const resultado = await clientesService.inativarCliente(request.params.id);
       return response.status(200).json({ sucesso: resultado });

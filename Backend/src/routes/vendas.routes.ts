@@ -1,19 +1,11 @@
 import { Router } from "express";
-import { vendaController } from "../controller/vendas.controller.js";
+import { vendasController } from "../controller/vendas.controller.js";
 
-export const vendaRouter = Router();
+export const vendasRouter = Router();
 
-// RESERVAS
-
-vendaRouter.get("/reservas", vendaController.getReservas);
-vendaRouter.post("/reservas", vendaController.postReserva);
-vendaRouter.get("/reservas/:id", vendaController.getReservaById);
-vendaRouter.patch("/reservas/:id", vendaController.patchReserva);
-
-// VENDAS
-
-vendaRouter.get("/", vendaController.get);
-vendaRouter.post("/", vendaController.post);
-vendaRouter.get("/:id/itens", vendaController.getItens);
-vendaRouter.get("/:id", vendaController.getById);
-vendaRouter.patch("/:id", vendaController.patch);
+vendasRouter.get("/", vendasController.getAll);
+vendasRouter.get("/:id", vendasController.getById);
+vendasRouter.get("/cliente/:id", vendasController.getByCliente);
+// vendasRouter.get("/funcionario/:id", vendasController.getByFuncionario);
+vendasRouter.post("/", vendasController.post);
+vendasRouter.patch("/:id/status", vendasController.atualizarStatus);

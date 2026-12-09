@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { servicoController } from "../controller/servicos.controller.js";
+import { servicosController } from "../controller/servicos.controller.js";
 
-export const servicoRouter = Router();
+export const servicosRouter = Router();
 
-servicoRouter.get("/", servicoController.get);
-servicoRouter.get("/:id", servicoController.getById);
-servicoRouter.post("/", servicoController.post);
-servicoRouter.patch("/:id", servicoController.patch);
+servicosRouter.get("/", servicosController.getAll);
+servicosRouter.get("/:id", servicosController.getById);
+servicosRouter.post("/", servicosController.post);
+servicosRouter.patch("/:id/inativar", servicosController.inativarServico);

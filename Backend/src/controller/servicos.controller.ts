@@ -27,7 +27,7 @@ class ServicosController {
     }
   }
 
-  async inativar(request: Request<{id: string}>, response: Response) {
+  async inativarServico(request: Request<{id: string}>, response: Response) {
     try {
       const resultado = await servicosService.inativarServico(request.params.id);
       return response.status(200).json({ sucesso: resultado });
