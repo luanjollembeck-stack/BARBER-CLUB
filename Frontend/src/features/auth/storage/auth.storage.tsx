@@ -1,6 +1,6 @@
 import type { Session } from "../types/auth.types";
 
-const SESSION_KEY = "petcare.session";
+const SESSION_KEY = "barber.session";
 
 export function readSession(): Session | null {
   const saved = localStorage.getItem(SESSION_KEY);
