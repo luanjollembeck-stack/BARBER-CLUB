@@ -215,7 +215,7 @@ export default function RegisterPage() {
                 </p>
 
                 <a
-                    href="http://localhost:5743/login"
+                    href="http://localhost:5174/login"
                     className="font-bold text-[#C6A15B] underline underline-offset-4 transition hover:text-[#DDC18A]"
                 >
                     Entrar
@@ -224,7 +224,7 @@ export default function RegisterPage() {
 
             {/* Voltar */}
             <a
-                href="http://localhost:5473/"
+                href="http://localhost:5173/"
                 className="mt-6 text-xs uppercase tracking-widest text-[#77716A] transition hover:text-[#C6A15B]"
             >
                 ← Voltar para a página inicial

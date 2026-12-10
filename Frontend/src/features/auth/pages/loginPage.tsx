@@ -127,7 +127,7 @@ export default function AuthPage() {
 
       {/* Voltar */}
       <a
-        href="http://localhost:5473"
+        href="http://localhost:5173"
         className="mt-6 rounded-sm text-xs uppercase tracking-widest text-[#77716A] transition hover:text-[#C6A15B]"
       >
         ← Voltar para a página inicial
