@@ -1,6 +1,11 @@
 import { Router } from "express";
-import { AuthController } from "../controller/usuarios.controller.js";
+import { authController } from "../controller/auth.controller.js";
+import { Auth } from "../middleware/Auth.js";
 
-export const AuthRouter = Router();
+const authRoutes = Router();
 
-AuthRouter.get("/", usuariosController.getAll);
+authRoutes.post("/cadastro", authController.cadastro);
+authRoutes.post("/login", authController.login);
+authRoutes.get("/perfil", Auth, authController.perfil);
+
+export default authRoutes;
