@@ -10,7 +10,7 @@ class AvaliacoesController {
     }
   }
 
-  async getById(request: Request<{id: string}>, response: Response) {
+  async getById(request: Request<{ id: string }>, response: Response) {
     try {
       return response.status(200).json(await avaliacoesService.getById(request.params.id));
     } catch (error) {
@@ -18,11 +18,33 @@ class AvaliacoesController {
     }
   }
 
-  async getByAgendamento(request: Request<{id: string}>, response: Response) {
+  async getByAgendamento(request: Request<{ id: string }>, response: Response) {
     try {
       return response.status(200).json(await avaliacoesService.getByAgendamento(request.params.id));
     } catch (error) {
       return response.status(500).json({ message: "Erro ao buscar avaliação do agendamento" });
+    }
+  }
+
+  async getByCliente( request: Request<{ id: string }>, response: Response) {
+    try {
+      const avaliacoes = await avaliacoesService.getByCliente( request.params.id);
+      return response.status(200).json(avaliacoes);
+    } catch (error) {
+      return response.status(500).json({
+        message: "Erro ao buscar avaliacoes do cliente"
+      });
+    }
+  }
+
+  async getByFuncionario(request: Request<{ id: string }>, response: Response) {
+    try {
+      const avaliacao = await avaliacoesService.getByFuncionario(request.params.id);
+      return response.status(200).json(avaliacao);
+    } catch (error) {
+      return response.status(500).json({
+        message: "Erro ao buscar avaliacao do funcionário"
+      });
     }
   }
 
@@ -35,7 +57,7 @@ class AvaliacoesController {
     }
   }
 
-  async delete(request: Request<{id: string}>, response: Response) {
+  async delete(request: Request<{ id: string }>, response: Response) {
     try {
       const resultado = await avaliacoesService.delete(request.params.id);
       return response.status(200).json({ sucesso: resultado });

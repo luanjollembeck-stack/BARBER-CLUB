@@ -16,6 +16,10 @@ class AgendamentosRepository {
     return await knex("agendamentos").where({ id_cliente: id }).select("*");
   }
 
+  async getByFuncionario(id: string) {
+    return await knex("agendamentos").where({ id_funcionario: id }).select("*");
+  }
+
   async create(dados: CriarAgendamento): Promise<Agendamento> {
     const [agendamento] = await knex("agendamentos")
       .insert(dados)

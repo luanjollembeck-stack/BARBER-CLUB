@@ -19,6 +19,12 @@ class ReservasProdutosRepository {
     return await knex("reservas_produtos").where({ id_cliente: id }).select("*");
   }
 
+  async getByProduto(id: string) {
+  return await knex("reservas_produtos")
+    .where({ id_produto: id })
+    .select("*");
+}
+
   async create(dados: CriarReservaProduto): Promise<ReservaProduto> {
     const [reserva] = await knex("reservas_produtos")
       .insert(dados)

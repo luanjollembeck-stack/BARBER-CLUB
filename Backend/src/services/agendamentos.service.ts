@@ -14,6 +14,10 @@ class AgendamentosService {
     return await agendamentosRepository.getByCliente(id);
   }
 
+  async getByFuncionario(id: string) {
+    return await agendamentosRepository.getByFuncionario(id);
+  }
+
   async create(dados: CriarAgendamento) {
     return await agendamentosRepository.create(dados);
   }

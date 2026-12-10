@@ -14,6 +14,14 @@ class AvaliacoesService {
     return await avaliacoesRepository.getByAgendamento(id);
   }
 
+  async getByCliente(id: string) {
+  return await avaliacoesRepository.getByCliente(id);
+}
+
+  async getByFuncionario(id: string) {
+    return await avaliacoesRepository.getByFuncionario(id);
+  }
+
   async create(dados: CriarAvaliacao) {
     return await avaliacoesRepository.create(dados);
   }

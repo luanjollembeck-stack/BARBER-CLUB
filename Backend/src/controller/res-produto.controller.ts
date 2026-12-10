@@ -26,6 +26,18 @@ class ReservasProdutosController {
     }
   }
 
+  async getByProduto( request: Request<{ id: string }>, response: Response ) {
+  try {
+    const reservas = await reservasProdutosService.getByProduto( request.params.id );
+
+    return response.status(200).json(reservas);
+  } catch (error) {
+    return response.status(500).json({
+      message: "Erro ao buscar reservas do produto"
+    });
+  }
+}
+
   async post(request: Request, response: Response) {
     try {
       const reserva = await reservasProdutosService.create(request.body);

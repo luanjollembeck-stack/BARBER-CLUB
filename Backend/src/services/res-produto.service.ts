@@ -14,6 +14,10 @@ class ReservasProdutosService {
     return await reservasProdutosRepository.getByCliente(id);
   }
 
+  async getByProduto(id: string) {
+  return await reservasProdutosRepository.getByProduto(id);
+}
+
   async create(dados: CriarReservaProduto) {
     return await reservasProdutosRepository.create(dados);
   }

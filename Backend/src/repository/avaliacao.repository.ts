@@ -16,6 +16,18 @@ class AvaliacoesRepository {
       .select("*");
   }
 
+  async getByCliente(id: string) {
+    return await knex("agendamentos")
+      .where({ id_cliente: id })
+      .select("*");
+  }
+
+  async getByFuncionario(id: string) {
+    return await knex("agendamentos")
+      .where({ id_funcionario: id })
+      .select("*");
+  }
+
   async create(dados: CriarAvaliacao): Promise<Avaliacao> {
     const [avaliacao] = await knex("avaliacoes").insert(dados).returning("*");
     if (!avaliacao) throw new Error("O banco não retornou a avaliação cadastrada");

@@ -10,7 +10,7 @@ class AgendamentosController {
     }
   }
 
-  async getById(request: Request<{id: string}>, response: Response) {
+  async getById(request: Request<{ id: string }>, response: Response) {
     try {
       return response.status(200).json(await agendamentosService.getById(request.params.id));
     } catch (error) {
@@ -18,11 +18,24 @@ class AgendamentosController {
     }
   }
 
-  async getByCliente(request: Request<{id: string}>, response: Response) {
+  async getByCliente(request: Request<{ id: string }>, response: Response) {
     try {
       return response.status(200).json(await agendamentosService.getByCliente(request.params.id));
     } catch (error) {
       return response.status(500).json({ message: "Erro ao buscar agendamentos do cliente" });
+    }
+  }
+
+  async getByFuncionario(request: Request<{ id: string }>, response: Response) {
+    try {
+      const agendamentos = await agendamentosService.getByFuncionario(
+        request.params.id
+      );
+      return response.status(200).json(agendamentos);
+    } catch (error) {
+      return response.status(500).json({
+        message: "Erro ao buscar agendamentos do funcionário"
+      });
     }
   }
 
@@ -35,7 +48,7 @@ class AgendamentosController {
     }
   }
 
-  async atualizarStatus(request: Request<{id: string}>, response: Response) {
+  async atualizarStatus(request: Request<{ id: string }>, response: Response) {
     try {
       const resultado = await agendamentosService.atualizarStatus(
         request.params.id,

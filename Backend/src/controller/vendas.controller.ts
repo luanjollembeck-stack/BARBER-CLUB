@@ -26,6 +26,20 @@ class VendasController {
     }
   }
 
+  async getByFuncionario( request: Request<{ id: string }>, response: Response) {
+  try {
+    const vendas = await vendasService.getByFuncionario(
+      request.params.id
+    );
+
+    return response.status(200).json(vendas);
+  } catch (error) {
+    return response.status(500).json({
+      message: "Erro ao buscar vendas do funcionário"
+    });
+  }
+}
+
   async post(request: Request, response: Response) {
     try {
       const venda = await vendasService.create(request.body);

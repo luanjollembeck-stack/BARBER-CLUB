@@ -6,6 +6,6 @@ export const reservasProdutosRouter = Router();
 reservasProdutosRouter.get("/", reservasProdutosController.getAll);
 reservasProdutosRouter.get("/:id", reservasProdutosController.getById);
 reservasProdutosRouter.get("/cliente/:id", reservasProdutosController.getByCliente);
-// reservasProdutosRouter.get("/produto/:id", reservasProdutosController.getByProduto);
+reservasProdutosRouter.get("/produto/:id", reservasProdutosController.getByProduto);
 reservasProdutosRouter.post("/", reservasProdutosController.post);
 reservasProdutosRouter.patch("/:id/status", reservasProdutosController.atualizarStatus);

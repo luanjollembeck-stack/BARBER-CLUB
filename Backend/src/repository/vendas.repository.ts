@@ -14,6 +14,12 @@ class VendasRepository {
     return await knex("vendas").where({ id_cliente: id }).select("*");
   }
 
+  async getByFuncionario(id: string) {
+    return await knex("agendamentos")
+      .where({ id_funcionario: id })
+      .select("*");
+  }
+
   async create(dados: CriarVenda): Promise<Venda> {
     const [venda] = await knex("vendas").insert(dados).returning("*");
     if (!venda) throw new Error("O banco não retornou a venda cadastrada");

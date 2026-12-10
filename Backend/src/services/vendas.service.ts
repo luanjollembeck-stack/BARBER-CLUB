@@ -14,6 +14,10 @@ class VendasService {
     return await vendasRepository.getByCliente(id);
   }
 
+  async getByFuncionario(id: string) {
+  return await vendasRepository.getByFuncionario(id);
+}
+
   async create(dados: CriarVenda) {
     return await vendasRepository.create(dados);
   }
