@@ -1,6 +1,3 @@
-
-import CardPlanos from "../../components/planosCard/PlanosCard";
-
 export default function PlanosCard() {
   return (
     <section
@@ -30,17 +27,16 @@ export default function PlanosCard() {
 
         </div>
 
-        {/* Cards dos planos */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-
-           <a
+        {/* Botão de redirecionamento */}
+        <div className="flex justify-center">
+          <a
             href="http://localhost:5174/planos"
-            className="rounded-md border border-[#C6A15B] px-5 py-2 text-sm transition-colors hover:bg-[#C6A15B] hover:text-black"
+            className="rounded-md border border-[#C6A15B] px-8 py-3 text-sm font-semibold uppercase tracking-wider text-[#C6A15B] transition-all duration-300 hover:bg-[#C6A15B] hover:text-[#111111]"
           >
-            Login
+            Conhecer planos
           </a>
-
         </div>
+
       </div>
     </section>
   );
