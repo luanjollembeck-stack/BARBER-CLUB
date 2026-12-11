@@ -1,9 +1,12 @@
 import { Router } from "express";
-import { estabelecimentoController } from "../controller/estabelecimento.controller.js";
+import { comodidadesController } from "../controller/comodidades.controller.js";
 
-export const estabelecimentoRouter = Router();
+const comodidadesRouter = Router();
 
-estabelecimentoRouter.get("/", estabelecimentoController.getAll);
-estabelecimentoRouter.get("/:id", estabelecimentoController.getById);
-estabelecimentoRouter.post("/", estabelecimentoController.post);
-estabelecimentoRouter.patch("/:id", estabelecimentoController.update);
+comodidadesRouter.get("/", comodidadesController.getAll);
+comodidadesRouter.get("/disponiveis", comodidadesController.getDisponiveis);
+comodidadesRouter.get("/:id", comodidadesController.getById);
+comodidadesRouter.post("/", comodidadesController.create);
+comodidadesRouter.patch("/:id/disponibilidade", comodidadesController.atualizarDisponibilidade);
+
+export { comodidadesRouter };

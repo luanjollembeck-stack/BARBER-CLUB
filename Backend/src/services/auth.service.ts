@@ -71,7 +71,7 @@ class AuthService {
         const senha_hash = await bcrypt.hash(dados.senha, BCRYPT_SALT
         );
 
-        return await authRepository.create({
+        return await authRepository.cadastro({
             email: dados.email,
             senha_hash,
             nivel_acesso: "cliente",

@@ -1,25 +1,34 @@
-import { comodidadesRepository } from "../repository/comodidade.types.js";
-import type { CriarComodidade } from "../types/comodidade.types.js";
+import { comodidadesRepository } from "../repository/comodidade.repository.js";
+import type {
+  Comodidade,
+  CriarComodidade,
+} from "../types/comodidade.types.js";
 
 class ComodidadesService {
-  async getAll() {
+  async getAll(): Promise<Comodidade[]> {
     return await comodidadesRepository.getAll();
   }
 
-  async getDisponiveis() {
+  async getDisponiveis(): Promise<Comodidade[]> {
     return await comodidadesRepository.getDisponiveis();
   }
 
-  async getById(id: string) {
+  async getById(id: string): Promise<Comodidade[]> {
     return await comodidadesRepository.getById(id);
   }
 
-  async create(dados: CriarComodidade) {
+  async create(dados: CriarComodidade): Promise<Comodidade> {
     return await comodidadesRepository.create(dados);
   }
 
-  async atualizarDisponibilidade(id: string, disponivel: boolean) {
-    return await comodidadesRepository.atualizarDisponibilidade(id, disponivel);
+  async atualizarDisponibilidade(
+    id: string,
+    disponivel: boolean
+  ): Promise<boolean> {
+    return await comodidadesRepository.atualizarDisponibilidade(
+      id,
+      disponivel
+    );
   }
 }
 

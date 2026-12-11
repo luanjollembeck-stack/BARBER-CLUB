@@ -8,7 +8,8 @@ export async function login(credentials: LoginCredentials): Promise<Session> {
 }
 
 export async function register(dados: RegisterCredentials){
-  const response = await api.post("/auth/register", dados);
+  console.log('cai')
+  const response = await api.post("/auth/cadastro", dados);
 
   return response.data;
 }

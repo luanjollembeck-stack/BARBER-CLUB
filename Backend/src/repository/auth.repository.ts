@@ -5,16 +5,14 @@ class AuthRepository {
         return await knex("usuarios").where({ email, ativo: true }).first();
     }
 
-    async create(dados: {
+    async cadastro(dados: {
         email: string;
         senha_hash: string;
         nivel_acesso: string;
         id_cliente?: string;
         id_funcionario?: string;
     }) {
-        const [usuario] = await knex("usuarios")
-            .insert(dados)
-            .returning([
+        const [usuario] = await knex("usuarios").insert(dados).returning([
                 "id_usuario",
                 "email",
                 "nivel_acesso",

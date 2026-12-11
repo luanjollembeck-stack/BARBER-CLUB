@@ -9,7 +9,7 @@ export function useLogin() {
   const navigate = useNavigate();
 
   return useMutation({
-    mutationFn: login,
+    mutationFn: login, //MutationFn => Tudo que é de mutação (POST, DELETE, PUT, PATCH)
     onSuccess: (session) => {
       signIn(session);
       navigate("/");

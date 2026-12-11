@@ -4,6 +4,6 @@ import { getServicos } from "../services/servicos.service";
 export function useServicos() {
   return useQuery({
     queryKey: ["servicos"],
-    queryFn: getServicos,
+    queryFn: getServicos, // Tudo que é para "pegar" apenas para o método GET
   });
 }
