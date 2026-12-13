@@ -6,7 +6,7 @@ class AuthController {
   async cadastro(request: Request, response: Response) {
     try {
       const resultado = await authService.cadastro(request.body);
-
+      console.log("oi")
       return response.status(201).json(resultado);
     } catch (error) {
       return response.status(400).json({

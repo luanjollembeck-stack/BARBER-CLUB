@@ -7,10 +7,11 @@ export async function login(credentials: LoginCredentials): Promise<Session> {
   return response.data;
 }
 
-export async function register(dados: RegisterCredentials){
-  console.log('cai')
+export async function cadastro(dados: RegisterCredentials) {
   const response = await api.post("/auth/cadastro", dados);
+  console.log(dados);
 
   return response.data;
 }
+
 

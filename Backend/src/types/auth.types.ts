@@ -6,7 +6,7 @@ export interface LoginUsuario {
 export interface CadastroUsuario {
   email: string;
   senha: string;
-  nivel_acesso: "administrador" | "recepcao" | "barbeiro" | "cliente";
+  tipoUsuario: "administrador" | "recepcao" | "barbeiro" | "cliente";
   id_cliente?: string;
   id_funcionario?: string;
 }

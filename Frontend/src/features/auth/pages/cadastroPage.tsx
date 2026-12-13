@@ -1,11 +1,16 @@
+
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useRegister } from "../hooks/use-cadastro";
+import type { RegisterCredentials } from "../types/auth.types";
 
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 
 export default function RegisterPage() {
+    const navigate = useNavigate();
+
     const [nome, setNome] = useState("");
     const [telefone, setTelefone] = useState("");
     const [email, setEmail] = useState("");
@@ -15,6 +20,10 @@ export default function RegisterPage() {
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const [mostrarConfirmacao, setMostrarConfirmacao] = useState(false);
     const [erroSenha, setErroSenha] = useState("");
+
+    const [tipoUsuario, setTipoUsuario] = useState<
+        "cliente" | "barbeiro"
+    >("cliente");
 
     const { mutate: cadastrar, isPending, error } = useRegister();
 
@@ -28,11 +37,29 @@ export default function RegisterPage() {
 
         setErroSenha("");
 
-        cadastrar({
+        const dadosCadastro: RegisterCredentials = {
             nome,
             telefone,
             email,
             senha,
+            tipoUsuario,
+        };
+
+        console.log("Dados enviados:", dadosCadastro);
+
+        cadastrar(dadosCadastro, {
+            onSuccess: () => {
+                alert(
+                    tipoUsuario === "barbeiro"
+                        ? "Cadastro de barbeiro realizado com sucesso!"
+                        : "Cadastro de cliente realizado com sucesso!"
+                );
+
+                navigate("/login");
+            },
+            onError: (erro) => {
+                console.error("Erro no cadastro:", erro);
+            },
         });
     }
 
@@ -101,6 +128,37 @@ export default function RegisterPage() {
                         placeholder="(00) 00000-0000"
                         className="w-full rounded-md border border-[#44403A] bg-[#111111] px-4 py-3.5 text-sm text-[#E8DFD0] outline-none transition placeholder:text-[#77716A] focus:border-[#C6A15B] focus:ring-1 focus:ring-[#C6A15B]/30"
                     />
+                </div>
+
+                {/* Tipo de usuário */}
+                <div>
+                    <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#C6A15B]">
+                        Tipo de conta
+                    </label>
+
+                    <div className="grid grid-cols-2 gap-3">
+                        <button
+                            type="button"
+                            onClick={() => setTipoUsuario("cliente")}
+                            className={`rounded-md border py-3 text-sm font-bold transition ${tipoUsuario === "cliente"
+                                    ? "border-[#C6A15B] bg-[#C6A15B] text-[#111111]"
+                                    : "border-[#44403A] bg-[#111111] text-[#A39A8C]"
+                                }`}
+                        >
+                            Cliente
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => setTipoUsuario("barbeiro")}
+                            className={`rounded-md border py-3 text-sm font-bold transition ${tipoUsuario === "barbeiro"
+                                    ? "border-[#C6A15B] bg-[#C6A15B] text-[#111111]"
+                                    : "border-[#44403A] bg-[#111111] text-[#A39A8C]"
+                                }`}
+                        >
+                            Barbeiro
+                        </button>
+                    </div>
                 </div>
 
                 {/* Email */}
@@ -214,21 +272,21 @@ export default function RegisterPage() {
                     Já possui uma conta?
                 </p>
 
-                <a
-                    href="http://localhost:5174/login"
+                <Link
+                    to="/login"
                     className="font-bold text-[#C6A15B] underline underline-offset-4 transition hover:text-[#DDC18A]"
                 >
                     Entrar
-                </a>
+                </Link>
             </div>
 
             {/* Voltar */}
-            <a
-                href="http://localhost:5173/"
+            <Link
+                to="/"
                 className="mt-6 text-xs uppercase tracking-widest text-[#77716A] transition hover:text-[#C6A15B]"
             >
                 ← Voltar para a página inicial
-            </a>
+            </Link>
 
         </div>
     );

@@ -11,8 +11,9 @@ export interface Session {
 }
 
 export interface RegisterCredentials {
-  nome: string;
-  telefone: string;
-  email: string;
-  senha: string;
+    nome: string;
+    telefone: string;
+    email: string;
+    senha: string;
+    tipoUsuario: "cliente" | "barbeiro";
 }

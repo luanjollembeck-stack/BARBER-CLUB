@@ -5,9 +5,9 @@ export default function Navbar() {
 
   const links = [
     { name: "Início", href: "#inicio" },
-    { name: "Serviços", href: "http://localhost:5174/planos" },
+    { name: "Serviços", href: "#servicos" },
     { name: "Sobre", href: "#sobre" },
-    { name: "Planos", href: "http://localhost:5174/planos" },
+    { name: "Planos", href: "#planos" },
     { name: "Contato", href: "#contato" },
   ];
 

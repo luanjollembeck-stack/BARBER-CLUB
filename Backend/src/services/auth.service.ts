@@ -48,9 +48,11 @@ class AuthService {
         };
     }
 
+
     async cadastro(dados: {
         email: string;
         senha: string;
+        tipoUsuario: "cliente" | "barbeiro";
         id_cliente?: string;
         id_funcionario?: string;
     }) {
@@ -62,22 +64,40 @@ class AuthService {
             throw new Error("E-mail já cadastrado");
         }
 
+        if (
+            dados.tipoUsuario !== "cliente" &&
+            dados.tipoUsuario !== "barbeiro"
+        ) {
+            throw new Error("Tipo de usuário inválido");
+        }
+
         const BCRYPT_SALT = Number(process.env.BCRYPT_SALT);
 
-        if (!Number.isInteger(BCRYPT_SALT) || BCRYPT_SALT < 10 || BCRYPT_SALT > 15) {
+        if (
+            !Number.isInteger(BCRYPT_SALT) ||
+            BCRYPT_SALT < 10 ||
+            BCRYPT_SALT > 15
+        ) {
             throw new Error("BCRYPT_SALT inválido");
         }
 
-        const senha_hash = await bcrypt.hash(dados.senha, BCRYPT_SALT
+        const senha_hash = await bcrypt.hash(
+            dados.senha,
+            BCRYPT_SALT
         );
 
         return await authRepository.cadastro({
             email: dados.email,
             senha_hash,
-            nivel_acesso: "cliente",
-            ...(dados.id_cliente && {
-                id_cliente: dados.id_cliente
-            })
+            nivel_acesso: dados.tipoUsuario,
+
+            ...(dados.tipoUsuario === "cliente" && dados.id_cliente
+                ? { id_cliente: dados.id_cliente }
+                : {}),
+
+            ...(dados.tipoUsuario === "barbeiro" && dados.id_funcionario
+                ? { id_funcionario: dados.id_funcionario }
+                : {})
         });
     }
 }
