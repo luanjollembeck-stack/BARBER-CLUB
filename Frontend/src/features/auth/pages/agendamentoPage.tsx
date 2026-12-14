@@ -17,9 +17,7 @@ export default function AgendamentoPage() {
   const { session } = useAuth();
 
   const {
-    barbeiros,
     selecionados,
-    idFuncionario,
     data,
     horario,
     observacoes,
@@ -28,11 +26,9 @@ export default function AgendamentoPage() {
     sucesso,
     total,
     carrinhoCarregado,
-    setIdFuncionario,
     setData,
     setHorario,
     setObservacoes,
-    carregarBarbeiros,
     removerServico,
     confirmarAgendamento,
   } = useAgendamento();
@@ -47,10 +43,7 @@ export default function AgendamentoPage() {
 
     if (session.nivel_acesso !== "cliente") {
       navigate("/", { replace: true });
-      return;
     }
-
-    carregarBarbeiros();
   }, [session, navigate]);
 
   async function handleConfirmar() {
@@ -192,61 +185,32 @@ export default function AgendamentoPage() {
           <div className="space-y-6">
 
             <div>
-              <label className="mb-2 block text-sm text-[#A39A8C]">
-                Barbeiro
+              <label className="mb-2 flex items-center gap-2 text-sm text-[#A39A8C]">
+                <FaCalendarAlt className="text-[#C6A15B]" />
+                Data
               </label>
 
-              <select
-                value={idFuncionario}
-                onChange={(e) => setIdFuncionario(e.target.value)}
+              <input
+                type="date"
+                min={dataMinima}
+                value={data}
+                onChange={(e) => setData(e.target.value)}
                 className="w-full rounded-lg border border-[#44403A] bg-[#111111] px-4 py-3 text-[#E8DFD0] outline-none focus:border-[#C6A15B]"
-              >
-                <option value="">
-                  Selecione um barbeiro
-                </option>
-
-                {barbeiros.map((barbeiro) => (
-                  <option
-                    key={barbeiro.id_funcionario}
-                    value={barbeiro.id_funcionario}
-                  >
-                    {barbeiro.email}
-                  </option>
-                ))}
-              </select>
+              />
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div>
+              <label className="mb-2 flex items-center gap-2 text-sm text-[#A39A8C]">
+                <FaClock className="text-[#C6A15B]" />
+                Horário de início
+              </label>
 
-              <div>
-                <label className="mb-2 flex items-center gap-2 text-sm text-[#A39A8C]">
-                  <FaCalendarAlt className="text-[#C6A15B]" />
-                  Data
-                </label>
-
-                <input
-                  type="date"
-                  min={dataMinima}
-                  value={data}
-                  onChange={(e) => setData(e.target.value)}
-                  className="w-full rounded-lg border border-[#44403A] bg-[#111111] px-4 py-3 text-[#E8DFD0] outline-none focus:border-[#C6A15B]"
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 flex items-center gap-2 text-sm text-[#A39A8C]">
-                  <FaClock className="text-[#C6A15B]" />
-                  Horário de início
-                </label>
-
-                <input
-                  type="time"
-                  value={horario}
-                  onChange={(e) => setHorario(e.target.value)}
-                  className="w-full rounded-lg border border-[#44403A] bg-[#111111] px-4 py-3 text-[#E8DFD0] outline-none focus:border-[#C6A15B]"
-                />
-              </div>
-
+              <input
+                type="time"
+                value={horario}
+                onChange={(e) => setHorario(e.target.value)}
+                className="w-full rounded-lg border border-[#44403A] bg-[#111111] px-4 py-3 text-[#E8DFD0] outline-none focus:border-[#C6A15B]"
+              />
             </div>
 
             <div>
