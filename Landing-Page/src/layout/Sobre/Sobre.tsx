@@ -76,12 +76,12 @@ export default function About() {
 
           </div>
 
-          <a
+          {/* <a
             href=""
             className="mt-10 inline-block rounded-md bg-[#C6A15B] px-7 py-4 font-semibold text-black transition hover:bg-[#ddbd7d]"
           >
             Conheça nossa barbearia
-          </a>
+          </a> */}
 
         </div>
       </div>
