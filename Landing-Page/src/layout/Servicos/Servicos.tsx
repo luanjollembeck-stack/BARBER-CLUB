@@ -1,4 +1,3 @@
-
 import CardServico from "../../components/servicosCard/ServicosCard";
 
 import CorteCabelo from "../../assets/corte de cabelo.png";

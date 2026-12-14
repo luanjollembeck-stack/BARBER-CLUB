@@ -55,10 +55,9 @@ export default function PlanosPage() {
               <div
                 key={plano.id_plano}
                 className={`relative bg-[#1A1A1A] border rounded-lg p-8 flex flex-col
-                  ${
-                    plano.periodo === "trimestral"
-                      ? "border-[#C6A15B] shadow-[0_0_20px_rgba(198,161,91,0.12)]"
-                      : "border-[#44403A]"
+                  ${plano.periodo === "trimestral"
+                    ? "border-[#C6A15B] shadow-[0_0_20px_rgba(198,161,91,0.12)]"
+                    : "border-[#44403A]"
                   }`}
               >
 
@@ -134,15 +133,18 @@ export default function PlanosPage() {
                 </div>
 
                 {/* Botão */}
-                <Link
-                  to={`/cadastro?plano=${plano.periodo}`}
+                <a
+                  href={`https://wa.me/5548984678115?text=${encodeURIComponent(
+                    `Olá! Tenho interesse no ${plano.nome} da Barber Club (${plano.periodo}). Gostaria de saber mais informações sobre como contratar esse plano.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-10 block text-center bg-[#C6A15B]
-                    text-[#111111] font-bold py-3 rounded-md
-                    hover:bg-[#DDC18A] transition"
+    text-[#111111] font-bold py-3 rounded-md
+    hover:bg-[#DDC18A] transition"
                 >
                   ESCOLHER PLANO
-                </Link>
-
+                </a>
               </div>
             ))}
 

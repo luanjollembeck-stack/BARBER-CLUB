@@ -30,40 +30,67 @@ class AgendamentosRepository {
       .select("*");
   }
 
-  async getDashboardByData(data: string) {
-    return await knex("agendamentos as a")
-      .leftJoin("clientes as c", "c.id_cliente", "a.id_cliente")
-      .leftJoin(
-        "agendamento_servicos as ags",
-        "ags.id_agendamento",
-        "a.id_agendamento"
-      )
-      .leftJoin("servicos as s", "s.id_servico", "ags.id_servico")
-      .where("a.data_agendamento", data)
-      .select(
-        "a.id_agendamento",
-        "c.nome as cliente",
-        "a.data_agendamento",
-        "a.hora_inicio",
-        "a.status"
-      )
-      .select(
-        knex.raw(`
-          COALESCE(
-            json_agg(s.nome) FILTER (WHERE s.nome IS NOT NULL),
-            '[]'
-          ) as servicos
-        `)
-      )
-      .groupBy(
-        "a.id_agendamento",
-        "c.nome",
-        "a.data_agendamento",
-        "a.hora_inicio",
-        "a.status"
-      )
-      .orderBy("a.hora_inicio", "asc");
-  }
+  // Busca os agendamentos de uma data específica
+async getDashboardByData(data: string) {
+
+  // Inicia a consulta na tabela "agendamentos"
+  // O apelido "a" será utilizado para facilitar as referências às colunas
+  return await knex("agendamentos as a")
+
+    // Junta a tabela clientes com agendamentos
+    // Relaciona o ID do cliente de ambas as tabelas
+    // LEFT JOIN mantém o agendamento mesmo se não encontrar um cliente correspondente
+    .leftJoin("clientes as c", "c.id_cliente", "a.id_cliente")
+
+    // Junta a tabela agendamento_servicos
+    // Essa tabela faz a ligação entre um agendamento e seus serviços
+    .leftJoin(
+      "agendamento_servicos as ags",
+      "ags.id_agendamento",
+      "a.id_agendamento"
+    )
+
+    // Junta a tabela servicos
+    // Permite buscar o nome de cada serviço agendado
+    .leftJoin("servicos as s", "s.id_servico", "ags.id_servico")
+
+    // Filtra os resultados pela data recebida na função
+    // Exemplo: "2026-12-14"
+    .where("a.data_agendamento", data)
+
+    // Seleciona as colunas que serão retornadas
+    .select(
+      "a.id_agendamento",       // ID do agendamento
+      "c.nome as cliente",      // Nome do cliente, com o apelido "cliente"
+      "a.data_agendamento",     // Data do agendamento
+      "a.hora_inicio",          // Horário de início
+      "a.status"                // Status: marcado, concluido ou cancelado
+    )
+
+    // Cria uma lista JSON com os nomes dos serviços
+    .select(
+      knex.raw(`
+        COALESCE(
+          json_agg(s.nome) FILTER (WHERE s.nome IS NOT NULL),
+          '[]'
+        ) as servicos
+      `)
+    )
+
+    // Agrupa os resultados para evitar que um agendamento
+    // apareça várias vezes quando possuir mais de um serviço
+    .groupBy(
+      "a.id_agendamento",
+      "c.nome",
+      "a.data_agendamento",
+      "a.hora_inicio",
+      "a.status"
+    )
+
+    // Organiza os agendamentos pelo horário de início,
+    // mostrando primeiro os horários mais cedo
+    .orderBy("a.hora_inicio", "asc");
+}
 
   async getClienteIdByUsuario(id_usuario: string): Promise<string | null> {
     const usuario = await knex("usuarios")
