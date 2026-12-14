@@ -1,5 +1,10 @@
+
 import { agendamentosRepository } from "../repository/agendamento.repository.js";
-import type { CriarAgendamento, StatusAgendamento } from "../types/agendamento.types.js";
+
+import type {
+  CriarAgendamento,
+  StatusAgendamento,
+} from "../types/agendamento.types.js";
 
 class AgendamentosService {
   async getAll() {
@@ -16,6 +21,10 @@ class AgendamentosService {
 
   async getByFuncionario(id: string) {
     return await agendamentosRepository.getByFuncionario(id);
+  }
+
+  async getDashboardByData(data: string) {
+    return await agendamentosRepository.getDashboardByData(data);
   }
 
   async create(dados: CriarAgendamento) {

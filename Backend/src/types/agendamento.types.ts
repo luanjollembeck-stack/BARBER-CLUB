@@ -1,10 +1,8 @@
+
 export type StatusAgendamento =
-  | "pendente"
-  | "confirmado"
-  | "em_andamento"
+  | "marcado"
   | "concluido"
-  | "cancelado"
-  | "faltou";
+  | "cancelado";
 
 export interface Agendamento {
   id_agendamento: string;
