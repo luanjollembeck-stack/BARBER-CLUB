@@ -1,8 +1,11 @@
 import { api } from "../../../lib/api";
-import type { LoginCredentials, RegisterCredentials, Session } from "../types/auth.types";
+import type { LoginCredentials, RegisterCredentials, LoginResponse, Session } from "../types/auth.types";
 
-export async function login(credentials: LoginCredentials): Promise<Session> {
-  const response = await api.post<Session>("/auth/login", credentials);
+
+export async function login(
+  dados: LoginCredentials
+): Promise<LoginResponse> {
+  const response = await api.post<LoginResponse>("/auth/login", dados);
 
   return response.data;
 }
@@ -13,5 +16,7 @@ export async function cadastro(dados: RegisterCredentials) {
 
   return response.data;
 }
+
+
 
 

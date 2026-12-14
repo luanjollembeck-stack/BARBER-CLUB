@@ -1,62 +1,98 @@
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
-const categorias = [
-  {
-    titulo: "Cabelos",
-    servicos: [
-      ["Corte Tradicional / Social", "Corte clássico, elegante e personalizado."],
-      ["Degradê (Fade)", "Degradê com transição suave e acabamento preciso."],
-      ["Corte na Navalha", "Corte com navalha para um visual diferenciado."],
-      ["Pezinho (Acabamento)", "Contorno e acabamento para manter o corte alinhado."],
-      ["Lavagem e Finalização", "Lavagem dos fios e finalização com penteado."],
-    ],
-  },
-  {
-    titulo: "Cuidados de Rosto",
-    servicos: [
-      ["Barba Tradicional", "Aparar, modelar e alinhar a barba."],
-      ["Barboterapia", "Tratamento com toalha quente e cuidado especial."],
-      ["Design de Sobrancelha", "Modelagem e alinhamento das sobrancelhas."],
-      ["Depilação Facial", "Remoção dos pelos faciais com cera."],
-      ["Limpeza de Pele / Máscara Negra", "Limpeza facial para cuidar da pele."],
-    ],
-  },
-  {
-    titulo: "Química Capilar",
-    servicos: [
-      ["Selagem ou Progressiva", "Redução do volume e alinhamento dos fios."],
-      ["Hidratação e Reconstrução", "Tratamento para recuperar a saúde dos cabelos."],
-      ["Platinado / Luzes", "Descoloração global ou mechas nos fios."],
-      ["Pigmentação", "Coloração para barba ou cabelo."],
-    ],
-  },
-  {
-    titulo: "Combos",
-    servicos: [
-      ["Combo Cabelo + Barba", "Corte de cabelo acompanhado de barba."],
-      ["Combo Completo", "Cabelo, barba e design de sobrancelha."],
-      ["Dia do Noivo", "Preparação especial para um dia inesquecível."],
-    ],
-  },
-];
+import { useServicos } from "../hooks/use-servicos";
+import { useAgendamento } from "../hooks/use-agendamento";
+import { useAuth } from "../../auth/contexts/auth.context";
+
+import type { Servico } from "../types/servicos.types";
 
 export default function ServicosPage() {
+  const navigate = useNavigate();
+  const { session } = useAuth();
+
+  const {
+    selecionados,
+    adicionarServico,
+  } = useAgendamento();
+
+  const {
+    data: servicos = [],
+    isLoading,
+    isError,
+  } = useServicos();
+
+  const servicosAtivos = servicos.filter(
+    (servico) => servico.ativo
+  );
+
+  const ehCliente = session?.nivel_acesso === "cliente";
+  const ehBarbeiro = session?.nivel_acesso === "barbeiro";
+
+  const categorias = [
+    { titulo: "Cabelos", categoria: "cabelo" },
+    { titulo: "Barba", categoria: "barba" },
+    { titulo: "Química Capilar", categoria: "pintura" },
+    { titulo: "Combos", categoria: "combo" },
+  ];
+
+  function handleLogin(origem: string) {
+    navigate("/login", {
+      state: { from: origem },
+    });
+  }
+
+  function handleAdicionar(servico: Servico) {
+    if (!session) {
+      handleLogin("/servicos");
+      return;
+    }
+
+    if (!ehCliente) return;
+
+    adicionarServico(servico);
+  }
+
+  function handleCarrinho() {
+    if (!session) {
+      handleLogin("/agendamento");
+      return;
+    }
+
+    if (ehCliente) {
+      navigate("/agendamento");
+    }
+  }
+
   return (
     <div className="min-h-screen bg-[#111111] text-[#E8DFD0]">
-
-      {/* Navbar */}
       <nav className="flex items-center justify-between border-b border-[#44403A] px-8 py-5">
-        <Link to="/" className="text-2xl font-bold tracking-widest text-[#C6A15B]">
+        <Link
+          to="/"
+          className="text-2xl font-bold tracking-widest text-[#C6A15B]"
+        >
           BARBER CLUB
         </Link>
 
-        <Link to="http://localhost:5173" className="text-sm transition hover:text-[#C6A15B]">
-          Voltar ao início
-        </Link>
+        <div className="flex items-center gap-5">
+          {ehCliente && (
+            <button
+              onClick={handleCarrinho}
+              className="text-sm font-bold text-[#C6A15B] transition hover:text-[#DDC18A]"
+            >
+              CARRINHO ({selecionados.length})
+            </button>
+          )}
+
+          <Link
+            to="/"
+            className="text-sm transition hover:text-[#C6A15B]"
+          >
+            Voltar ao início
+          </Link>
+        </div>
       </nav>
 
-      {/* Cabeçalho */}
       <section className="px-6 py-16 text-center">
         <p className="mb-3 text-sm tracking-[0.4em] text-[#C6A15B]">
           BARBER CLUB
@@ -72,58 +108,108 @@ export default function ServicosPage() {
         </p>
       </section>
 
-      {/* Lista de serviços */}
       <main className="mx-auto max-w-5xl space-y-14 px-6 pb-20">
-        {categorias.map((categoria, index) => (
-          <section key={categoria.titulo}>
+        {isLoading && (
+          <p className="text-center text-[#A39A8C]">
+            Carregando serviços...
+          </p>
+        )}
 
-            {/* Título */}
-            <div className="mb-5 border-b border-[#C6A15B] pb-4">
-              <p className="mb-2 text-xs tracking-[0.3em] text-[#C6A15B]">
-                0{index + 1} — BARBER CLUB
-              </p>
+        {isError && (
+          <p className="text-center text-red-400">
+            Não foi possível carregar os serviços.
+          </p>
+        )}
 
-              <h2 className="text-2xl font-bold md:text-3xl">
-                {categoria.titulo}
-              </h2>
-            </div>
+        {!isLoading && !isError && servicosAtivos.length === 0 && (
+          <p className="text-center text-[#A39A8C]">
+            Nenhum serviço disponível no momento.
+          </p>
+        )}
 
-            {/* Linhas horizontais */}
-            <div>
-              {categoria.servicos.map(([nome, descricao]) => (
-                <div
-                  key={nome}
-                  className="flex flex-col gap-3 border-b border-[#44403A] py-5 transition hover:bg-[#1A1A1A] sm:flex-row sm:items-center sm:justify-between sm:px-4"
-                >
-                  <div>
-                    <h3 className="font-semibold transition hover:text-[#C6A15B]">
-                      {nome}
-                    </h3>
+        {!isLoading && !isError && categorias.map((categoria, index) => {
+          const servicosCategoria = servicosAtivos.filter(
+            (servico) => servico.categoria === categoria.categoria
+          );
 
-                    <p className="mt-1 text-sm text-[#A39A8C]">
-                      {descricao}
-                    </p>
-                  </div>
+          if (servicosCategoria.length === 0) return null;
 
-                  <Link
-                    to="/login"
-                    className="shrink-0 text-sm font-bold tracking-wider text-[#C6A15B] transition hover:text-[#DDC18A]"
-                  >
-                    AGENDAR →
-                  </Link>
-                </div>
-              ))}
-            </div>
+          return (
+            <section key={categoria.categoria}>
+              <div className="mb-5 border-b border-[#C6A15B] pb-4">
+                <p className="mb-2 text-xs tracking-[0.3em] text-[#C6A15B]">
+                  0{index + 1} — BARBER CLUB
+                </p>
 
-          </section>
-        ))}
+                <h2 className="text-2xl font-bold md:text-3xl">
+                  {categoria.titulo}
+                </h2>
+              </div>
+
+              <div>
+                {servicosCategoria.map((servico) => {
+                  const adicionado = selecionados.some(
+                    (item) => item.id_servico === servico.id_servico
+                  );
+
+                  return (
+                    <div
+                      key={servico.id_servico}
+                      className="flex flex-col gap-3 border-b border-[#44403A] py-5 transition hover:bg-[#1A1A1A] sm:flex-row sm:items-center sm:justify-between sm:px-4"
+                    >
+                      <div>
+                        <h3 className="font-semibold transition hover:text-[#C6A15B]">
+                          {servico.nome}
+                        </h3>
+
+                        <p className="mt-1 text-sm text-[#A39A8C]">
+                          R$ {Number(servico.preco).toFixed(2).replace(".", ",")}
+                        </p>
+                      </div>
+
+                      {ehCliente ? (
+                        <button
+                          onClick={() => handleAdicionar(servico)}
+                          disabled={adicionado}
+                          className="shrink-0 text-left text-sm font-bold tracking-wider text-[#C6A15B] transition hover:text-[#DDC18A] disabled:cursor-not-allowed disabled:opacity-50 sm:text-right"
+                        >
+                          {adicionado ? "ADICIONADO ✓" : "ADICIONAR +"}
+                        </button>
+                      ) : ehBarbeiro ? (
+                        <span className="text-sm text-[#A39A8C]">
+                          Exclusivo para clientes
+                        </span>
+                      ) : (
+                        <button
+                          onClick={() => handleLogin("/servicos")}
+                          className="shrink-0 text-left text-sm font-bold tracking-wider text-[#C6A15B] transition hover:text-[#DDC18A] sm:text-right"
+                        >
+                          AGENDAR →
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+
+        {ehCliente && selecionados.length > 0 && (
+          <div className="flex justify-end">
+            <button
+              onClick={handleCarrinho}
+              className="rounded-lg bg-[#C6A15B] px-8 py-4 font-bold tracking-wider text-black transition hover:bg-[#DDC18A]"
+            >
+              VER CARRINHO ({selecionados.length})
+            </button>
+          </div>
+        )}
       </main>
 
-      {/* Rodapé */}
       <footer className="border-t border-[#44403A] px-6 py-6 text-center text-sm text-[#A39A8C]">
         © 2026 BARBER CLUB - Todos os direitos reservados.
       </footer>
-
     </div>
   );
 }

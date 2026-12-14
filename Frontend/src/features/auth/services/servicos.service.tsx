@@ -1,8 +1,8 @@
 import { api } from "../../../lib/api";
-import type { Servico, ServicoAPI } from "../types/servicos.types";
+import type { Servico } from "../types/servicos.types";
 
 export async function getServicos(): Promise<Servico[]> {
-  const response = await api.get<ServicoAPI[]>("/servicos");
+  const response = await api.get<Servico[]>("/servicos");
 
   return response.data.map((servico) => ({
     ...servico,
