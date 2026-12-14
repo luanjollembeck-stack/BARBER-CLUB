@@ -31,10 +31,13 @@ export function useDashboard() {
       setCarregando(true);
       setErro("");
 
-      const dados = await dashboardService.getAgendamentos();
+      const dados = await dashboardService.getAgendamentos(
+        dataSelecionada
+      );
 
       setAgendamentos(dados);
-    } catch {
+    } catch (error) {
+      console.error("Erro ao carregar agendamentos:", error);
       setErro("Não foi possível carregar os agendamentos.");
     } finally {
       setCarregando(false);
@@ -46,15 +49,7 @@ export function useDashboard() {
     status: StatusAgendamento
   ) {
     try {
-      const atualizado = await dashboardService.atualizarStatus(
-        id,
-        status
-      );
-
-      if (!atualizado) {
-        setErro("Agendamento não encontrado.");
-        return;
-      }
+      await dashboardService.atualizarStatus(id, status);
 
       setAgendamentos((anteriores) =>
         anteriores.map((agendamento) =>
@@ -63,21 +58,17 @@ export function useDashboard() {
             : agendamento
         )
       );
-    } catch {
+    } catch (error) {
+      console.error("Erro ao atualizar status:", error);
       setErro("Não foi possível atualizar o status.");
     }
   }
 
   const agendamentosDoDia = useMemo(() => {
-    return agendamentos
-      .filter(
-        (agendamento) =>
-          agendamento.data_agendamento === dataSelecionada
-      )
-      .sort((a, b) =>
-        a.hora_inicio.localeCompare(b.hora_inicio)
-      );
-  }, [agendamentos, dataSelecionada]);
+    return agendamentos.sort((a, b) =>
+      a.hora_inicio.localeCompare(b.hora_inicio)
+    );
+  }, [agendamentos]);
 
   const totalAgendamentos = agendamentosDoDia.filter(
     (agendamento) => agendamento.status !== "cancelado"
@@ -97,7 +88,7 @@ export function useDashboard() {
 
   useEffect(() => {
     carregarAgendamentos();
-  }, []);
+  }, [dataSelecionada]);
 
   return {
     agendamentos,
