@@ -1,15 +1,16 @@
 
 import { type Request, type Response } from "express";
 
+import type { AuthReq } from "../middleware/Auth.js";
 import { agendamentosService } from "../services/agendamentos.service.js";
 
 class AgendamentosController {
   async getAll(request: Request, response: Response) {
     try {
       const agendamentos = await agendamentosService.getAll();
-
       return response.status(200).json(agendamentos);
-    } catch {
+    } catch (error) {
+      console.error(error);
       return response.status(500).json({
         message: "Erro ao buscar agendamentos",
       });
@@ -18,12 +19,10 @@ class AgendamentosController {
 
   async getById(request: Request<{ id: string }>, response: Response) {
     try {
-      const agendamento = await agendamentosService.getById(
-        request.params.id
-      );
-
+      const agendamento = await agendamentosService.getById(request.params.id);
       return response.status(200).json(agendamento);
-    } catch {
+    } catch (error) {
+      console.error(error);
       return response.status(500).json({
         message: "Erro ao buscar agendamento",
       });
@@ -32,29 +31,22 @@ class AgendamentosController {
 
   async getByCliente(request: Request<{ id: string }>, response: Response) {
     try {
-      const agendamentos = await agendamentosService.getByCliente(
-        request.params.id
-      );
-
+      const agendamentos = await agendamentosService.getByCliente(request.params.id);
       return response.status(200).json(agendamentos);
-    } catch {
+    } catch (error) {
+      console.error(error);
       return response.status(500).json({
         message: "Erro ao buscar agendamentos do cliente",
       });
     }
   }
 
-  async getByFuncionario(
-    request: Request<{ id: string }>,
-    response: Response
-  ) {
+  async getByFuncionario(request: Request<{ id: string }>, response: Response) {
     try {
-      const agendamentos = await agendamentosService.getByFuncionario(
-        request.params.id
-      );
-
+      const agendamentos = await agendamentosService.getByFuncionario(request.params.id);
       return response.status(200).json(agendamentos);
-    } catch {
+    } catch (error) {
+      console.error(error);
       return response.status(500).json({
         message: "Erro ao buscar agendamentos do funcionário",
       });
@@ -74,25 +66,41 @@ class AgendamentosController {
         });
       }
 
-      const agendamentos =
-        await agendamentosService.getDashboardByData(data);
-
+      const agendamentos = await agendamentosService.getDashboardByData(data);
       return response.status(200).json(agendamentos);
-    } catch {
+    } catch (error) {
+      console.error(error);
       return response.status(500).json({
         message: "Erro ao buscar agendamentos da dashboard",
       });
     }
   }
 
-  async post(request: Request, response: Response) {
+  async post(request: AuthReq, response: Response) {
     try {
-      const agendamento = await agendamentosService.create(request.body);
+      if (!request.user) {
+        return response.status(401).json({
+          message: "Usuário não autenticado.",
+        });
+      }
 
-      return response.status(201).json(agendamento);
-    } catch {
+      const agendamento = await agendamentosService.create({
+        ...request.body,
+        id_usuario: request.user.id_usuario,
+      });
+
+      return response.status(201).json({
+        mensagem: "Agendamento criado com sucesso.",
+        agendamento,
+      });
+    } catch (error) {
+      console.error("ERRO AO CRIAR AGENDAMENTO:", error);
+
       return response.status(400).json({
         message: "Erro ao criar agendamento",
+        erro: error instanceof Error
+          ? error.message
+          : "Erro desconhecido",
       });
     }
   }
@@ -124,9 +132,12 @@ class AgendamentosController {
       return response.status(200).json({
         message: "Status atualizado com sucesso",
       });
-    } catch {
+    } catch (error) {
+      console.error(error);
       return response.status(400).json({
-        message: "Erro ao atualizar agendamento",
+        message: error instanceof Error
+          ? error.message
+          : "Erro ao atualizar agendamento",
       });
     }
   }

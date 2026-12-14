@@ -6,7 +6,6 @@ import { agendamentoService } from "../services/agendamento.service";
 import type { Servico } from "../types/servicos.types";
 
 import type {
-  Barbeiro,
   CriarAgendamento,
 } from "../types/agendamento.types";
 
@@ -14,12 +13,10 @@ const CHAVE_CARRINHO = "barber-club-carrinho";
 
 export function useAgendamento() {
   const [servicos, setServicos] = useState<Servico[]>([]);
-  const [barbeiros, setBarbeiros] = useState<Barbeiro[]>([]);
   const [selecionados, setSelecionados] = useState<Servico[]>([]);
 
   const [carrinhoCarregado, setCarrinhoCarregado] = useState(false);
 
-  const [idFuncionario, setIdFuncionario] = useState("");
   const [data, setData] = useState("");
   const [horario, setHorario] = useState("");
   const [observacoes, setObservacoes] = useState("");
@@ -64,23 +61,12 @@ export function useAgendamento() {
       setErro("");
 
       const dados = await agendamentoService.getServicos();
+
       setServicos(dados);
     } catch {
       setErro("Não foi possível carregar os serviços.");
     } finally {
       setCarregando(false);
-    }
-  }
-
-  // Carrega barbeiros
-  async function carregarBarbeiros() {
-    try {
-      setErro("");
-
-      const dados = await agendamentoService.getBarbeiros();
-      setBarbeiros(dados);
-    } catch {
-      setErro("Não foi possível carregar os barbeiros.");
     }
   }
 
@@ -133,8 +119,9 @@ export function useAgendamento() {
         return false;
       }
 
-      if (!idFuncionario || !data || !horario) {
-        setErro("Escolha o barbeiro, a data e o horário.");
+      // Agora exige somente data e horário
+      if (!data || !horario) {
+        setErro("Escolha a data e o horário.");
         return false;
       }
 
@@ -164,7 +151,6 @@ export function useAgendamento() {
         servicos: selecionados.map(
           (servico) => servico.id_servico
         ),
-        id_funcionario: idFuncionario,
         data_agendamento: data,
         hora_inicio: horario,
         observacoes,
@@ -194,9 +180,7 @@ export function useAgendamento() {
 
   return {
     servicos,
-    barbeiros,
     selecionados,
-    idFuncionario,
     data,
     horario,
     observacoes,
@@ -206,13 +190,11 @@ export function useAgendamento() {
     total,
     carrinhoCarregado,
 
-    setIdFuncionario,
     setData,
     setHorario,
     setObservacoes,
 
     carregarServicos,
-    carregarBarbeiros,
     adicionarServico,
     removerServico,
     limparCarrinho,

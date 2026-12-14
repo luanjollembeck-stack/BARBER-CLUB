@@ -1,3 +1,4 @@
+
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import "dotenv/config";
@@ -31,29 +32,29 @@ class AuthService {
         const payload: AuthPayload = {
             id_usuario: usuario.id_usuario,
             email: usuario.email,
-            nivel_acesso: usuario.nivel_acesso
+            nivel_acesso: usuario.nivel_acesso,
         };
 
         const token = jwt.sign(payload, JWT_SECRET, {
-            expiresIn: "1d"
+            expiresIn: "1d",
         });
 
         return {
             usuario: {
                 id_usuario: usuario.id_usuario,
                 email: usuario.email,
-                nivel_acesso: usuario.nivel_acesso
+                nivel_acesso: usuario.nivel_acesso,
             },
-            token
+            token,
         };
     }
 
-
     async cadastro(dados: {
+        nome: string;
+        telefone: string;
         email: string;
         senha: string;
         tipoUsuario: "cliente" | "barbeiro";
-        id_cliente?: string;
         id_funcionario?: string;
     }) {
         const usuarioExistente = await authRepository.getByEmail(
@@ -69,6 +70,12 @@ class AuthService {
             dados.tipoUsuario !== "barbeiro"
         ) {
             throw new Error("Tipo de usuário inválido");
+        }
+
+        if (dados.tipoUsuario === "cliente") {
+            if (!dados.nome?.trim() || !dados.telefone?.trim()) {
+                throw new Error("Informe nome e telefone.");
+            }
         }
 
         const BCRYPT_SALT = Number(process.env.BCRYPT_SALT);
@@ -87,17 +94,14 @@ class AuthService {
         );
 
         return await authRepository.cadastro({
+            nome: dados.nome,
+            telefone: dados.telefone,
             email: dados.email,
             senha_hash,
             nivel_acesso: dados.tipoUsuario,
-
-            ...(dados.tipoUsuario === "cliente" && dados.id_cliente
-                ? { id_cliente: dados.id_cliente }
-                : {}),
-
-            ...(dados.tipoUsuario === "barbeiro" && dados.id_funcionario
+            ...(dados.id_funcionario
                 ? { id_funcionario: dados.id_funcionario }
-                : {})
+                : {}),
         });
     }
 }

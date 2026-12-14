@@ -10,10 +10,9 @@ export interface Barbeiro {
 
 export interface CriarAgendamento {
   servicos: string[];
-  id_funcionario: string;
   data_agendamento: string;
   hora_inicio: string;
-  observacoes?: string;
+  observacoes?: string | null;
 }
 
 export interface AgendamentoResponse {
@@ -21,10 +20,10 @@ export interface AgendamentoResponse {
   agendamento: {
     id_agendamento: string;
     id_cliente: string;
-    id_funcionario: string;
+    id_funcionario: string | null;
     data_agendamento: string;
     hora_inicio: string;
     hora_fim: string;
-    status: string;
+    status: "marcado" | "concluido" | "cancelado";
   };
 }

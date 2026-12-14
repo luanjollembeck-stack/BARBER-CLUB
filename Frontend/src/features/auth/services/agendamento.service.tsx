@@ -1,8 +1,10 @@
+
 import axios from "axios";
+
+import { readSession } from "../storage/auth.storage";
 
 import type {
   Servico,
-  Barbeiro,
   CriarAgendamento,
   AgendamentoResponse,
 } from "../types/agendamento.types";
@@ -11,12 +13,12 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000",
 });
 
-// Adiciona o token nas requisições autenticadas.
+// Envia o token da sessão automaticamente
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
+  const session = readSession();
 
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+  if (session?.token) {
+    config.headers.Authorization = `Bearer ${session.token}`;
   }
 
   return config;
@@ -24,13 +26,7 @@ api.interceptors.request.use((config) => {
 
 export const agendamentoService = {
   async getServicos(): Promise<Servico[]> {
-    const response = await api.get("/agendamentos/servicos");
-
-    return response.data;
-  },
-
-  async getBarbeiros(): Promise<Barbeiro[]> {
-    const response = await api.get("/agendamentos/barbeiros");
+    const response = await api.get<Servico[]>("/agendamentos/servicos");
 
     return response.data;
   },
@@ -38,7 +34,16 @@ export const agendamentoService = {
   async criar(
     dados: CriarAgendamento
   ): Promise<AgendamentoResponse> {
-    const response = await api.post("/agendamentos", dados);
+    const response = await api.post<AgendamentoResponse>(
+      "/agendamentos",
+      {
+        servicos: dados.servicos,
+        id_funcionario: null,
+        data_agendamento: dados.data_agendamento,
+        hora_inicio: dados.hora_inicio,
+        observacoes: dados.observacoes ?? null,
+      }
+    );
 
     return response.data;
   },

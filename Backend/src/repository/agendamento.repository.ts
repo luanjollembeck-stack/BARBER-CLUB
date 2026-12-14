@@ -3,7 +3,8 @@ import { knex } from "../database/knex.js";
 
 import type {
   Agendamento,
-  CriarAgendamento,
+  DadosAgendamentoRepository,
+  DadosServicoAgendamento,
 } from "../types/agendamento.types.js";
 
 class AgendamentosRepository {
@@ -12,7 +13,9 @@ class AgendamentosRepository {
   }
 
   async getById(id: string): Promise<Agendamento[]> {
-    return await knex("agendamentos").where({ id_agendamento: id }).select("*");
+    return await knex("agendamentos")
+      .where({ id_agendamento: id })
+      .select("*");
   }
 
   async getByCliente(id: string): Promise<Agendamento[]> {
@@ -62,16 +65,56 @@ class AgendamentosRepository {
       .orderBy("a.hora_inicio", "asc");
   }
 
-  async create(dados: CriarAgendamento): Promise<Agendamento> {
-    const [agendamento] = await knex("agendamentos")
-      .insert(dados)
-      .returning("*");
+  async getClienteIdByUsuario(id_usuario: string): Promise<string | null> {
+    const usuario = await knex("usuarios")
+      .where({ id_usuario })
+      .first("id_cliente");
 
-    if (!agendamento) {
-      throw new Error("O banco não retornou o agendamento cadastrado");
-    }
+    return usuario?.id_cliente ?? null;
+  }
+  async getServicosByIds(ids: string[]) {
+    return await knex("servicos")
+      .whereIn("id_servico", ids)
+      .andWhere("ativo", true)
+      .select(
+        "id_servico",
+        "preco",
+        "duracao_minutos"
+      );
+  }
 
-    return agendamento;
+  async createCompleto(
+    dados: DadosAgendamentoRepository,
+    servicos: DadosServicoAgendamento[]
+  ): Promise<Agendamento> {
+    return await knex.transaction(async (trx) => {
+      const [agendamento] = await trx("agendamentos")
+        .insert({
+          id_cliente: dados.id_cliente,
+          id_funcionario: dados.id_funcionario,
+          data_agendamento: dados.data_agendamento,
+          hora_inicio: dados.hora_inicio,
+          hora_fim: dados.hora_fim,
+          status: "marcado",
+          observacoes: dados.observacoes ?? null,
+        })
+        .returning("*");
+
+      if (!agendamento) {
+        throw new Error("Não foi possível criar o agendamento.");
+      }
+
+      await trx("agendamento_servicos").insert(
+        servicos.map((servico) => ({
+          id_agendamento: agendamento.id_agendamento,
+          id_servico: servico.id_servico,
+          preco_aplicado: servico.preco_aplicado,
+          duracao_aplicada: servico.duracao_aplicada,
+        }))
+      );
+
+      return agendamento;
+    });
   }
 
   async atualizarStatus(

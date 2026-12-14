@@ -26,7 +26,7 @@ export function useLogin(destino?: string) {
       }
 
       if (sessao.nivel_acesso === "cliente") {
-        navigate(destino || "/agendamento/sucesso", {
+        navigate(destino || "/agendamento", {
           replace: true,
         });
       }
