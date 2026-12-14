@@ -1,4 +1,7 @@
-export type PeriodoPlano = "mensal" | "trimestral" | "anual";
+export type PeriodoPlano =
+  | "mensal"
+  | "trimestral"
+  | "anual";
 
 export interface Plano {
   id_plano: string;
@@ -11,9 +14,3 @@ export interface Plano {
   beneficios: string | null;
   ativo: boolean;
 }
-
-// Formato que pode chegar do PostgreSQL.
-// O campo NUMERIC pode ser retornado como string.
-export type PlanoAPI = Omit<Plano, "preco"> & {
-  preco: number | string;
-};

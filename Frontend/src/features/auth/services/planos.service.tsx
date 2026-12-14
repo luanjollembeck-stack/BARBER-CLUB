@@ -1,11 +1,18 @@
 import { api } from "../../../lib/api";
-import type { Plano, PlanoAPI } from "../types/planos.types";
+import type { Plano } from "../types/planos.types";
 
-export async function getPlanos(): Promise<Plano[]> {
-  const response = await api.get<PlanoAPI[]>("/planos");
+class PlanosService {
+  async getAll(): Promise<Plano[]> {
+    const response = await api.get<Plano[]>("/planos");
 
-  return response.data.map((plano) => ({
-    ...plano,
-    preco: Number(plano.preco),
-  }));
+    return response.data;
+  }
+
+  async getById(id: string): Promise<Plano> {
+    const response = await api.get<Plano>(`/planos/${id}`);
+
+    return response.data;
+  }
 }
+
+export const planosService = new PlanosService();
