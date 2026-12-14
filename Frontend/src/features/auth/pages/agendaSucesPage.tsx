@@ -21,7 +21,7 @@ export default function AgendamentoSucessoPage() {
         </p>
 
         <button
-          onClick={() => navigate("/")}
+          onClick={() => navigate("http://localhost:5173")}
           className="w-full rounded-lg bg-[#C6A15B] py-4 font-bold text-black transition hover:bg-[#DDC18A]"
         >
           VOLTAR AO INÍCIO
