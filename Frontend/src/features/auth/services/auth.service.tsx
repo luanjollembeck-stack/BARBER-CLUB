@@ -1,5 +1,5 @@
 import { api } from "../../../lib/api";
-import type { LoginCredentials, RegisterCredentials, LoginResponse, Session } from "../types/auth.types";
+import type { LoginCredentials, RegisterCredentials, LoginResponse } from "../types/auth.types";
 
 
 export async function login(

@@ -1,9 +1,10 @@
 
 import CardServico from "../../components/servicosCard/ServicosCard";
-import CorteCabelo from "../../assets/corte de cabelo.png"
-import CorteBarba from "../../assets/barba.png"
-import CorteSobrancelha from "../../assets/sobrancelha.png"
-import PinturaCabelo from "../../assets/pintura.png"
+
+import CorteCabelo from "../../assets/corte de cabelo.png";
+import CorteBarba from "../../assets/barba.png";
+import CorteSobrancelha from "../../assets/sobrancelha.png";
+import PinturaCabelo from "../../assets/pintura.png";
 
 const servicos = [
   {
@@ -34,15 +35,11 @@ const servicos = [
 
 export default function Servicos() {
   return (
-    <section
-      id="servicos"
-      className="bg-[#111111] px-6 py-24"
-    >
+    <section id="servicos" className="bg-[#111111] px-6 py-24">
       <div className="mx-auto max-w-7xl">
 
         {/* Cabeçalho */}
         <div className="mb-14 text-center">
-
           <span className="text-sm font-semibold tracking-[0.3em] text-[#C6A15B]">
             NOSSOS SERVIÇOS
           </span>
@@ -55,12 +52,10 @@ export default function Servicos() {
             Oferecemos serviços exclusivos para você
             renovar seu estilo e elevar sua autoestima.
           </p>
-
         </div>
 
         {/* Cards dos serviços */}
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-
           {servicos.map((servico) => (
             <CardServico
               key={servico.nome}
@@ -70,7 +65,16 @@ export default function Servicos() {
               imagem={servico.imagem}
             />
           ))}
+        </div>
 
+        {/* Botão geral */}
+        <div className="mt-14 flex justify-center">
+          <a
+            href="http://localhost:5174/agendamento"
+            className="rounded-md bg-[#C6A15B] px-10 py-4 text-sm font-black uppercase tracking-[0.2em] text-[#111111] transition duration-300 hover:bg-[#DDC18A] hover:shadow-[0_0_20px_rgba(198,161,91,0.2)]"
+          >
+            Ver todos os serviços
+          </a>
         </div>
 
       </div>

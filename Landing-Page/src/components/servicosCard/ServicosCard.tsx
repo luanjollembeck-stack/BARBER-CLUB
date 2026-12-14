@@ -26,7 +26,6 @@ export default function CardServico({
 
       {/* Conteúdo */}
       <div className="p-5">
-
         <h3 className="text-xl font-bold text-white">
           {nome}
         </h3>
@@ -35,22 +34,14 @@ export default function CardServico({
           {descricao}
         </p>
 
-        {/* Preço e botão */}
-        <div className="mt-6 flex items-center justify-between">
-
+        {/* Preço */}
+        <div className="mt-6">
           <span className="text-xl font-bold text-[#C6A15B]">
             {preco}
           </span>
-
-          <a
-            href="http://localhost:5174/servicos"
-            className="rounded-md bg-[#C6A15B] px-4 py-2 text-sm font-semibold text-black transition hover:bg-[#ddbd7d]"
-          >
-            Agendar
-          </a>
-
         </div>
       </div>
+
     </div>
   );
 }

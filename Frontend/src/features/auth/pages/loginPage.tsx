@@ -142,7 +142,7 @@ export default function AuthPage() {
       </div>
 
       <Link
-        to="/"
+        to="http://localhost:5173"
         className="mt-6 rounded-sm text-xs uppercase tracking-widest text-[#77716A] transition hover:text-[#C6A15B]"
       >
         ← Voltar para a página inicial
