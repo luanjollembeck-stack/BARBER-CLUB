@@ -129,7 +129,7 @@ export default function RegisterPage() {
                         className="w-full rounded-md border border-[#44403A] bg-[#111111] px-4 py-3.5 text-sm text-[#E8DFD0] outline-none transition placeholder:text-[#77716A] focus:border-[#C6A15B] focus:ring-1 focus:ring-[#C6A15B]/30"
                     />
                 </div>
-
+ 
                 {/* Tipo de usuário */}
                 <div>
                     <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#C6A15B]">

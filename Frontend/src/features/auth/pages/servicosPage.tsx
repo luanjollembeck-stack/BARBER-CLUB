@@ -85,7 +85,7 @@ export default function ServicosPage() {
           )}
 
           <Link
-            to="/"
+            to="http://localhost:5173"
             className="text-sm transition hover:text-[#C6A15B]"
           >
             Voltar ao início

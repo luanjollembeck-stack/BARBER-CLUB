@@ -1,3 +1,4 @@
+
 import { useEffect } from "react";
 
 import {
@@ -67,18 +68,28 @@ export default function BarbeiroDashboard() {
         <main className="min-h-screen bg-[#111111] px-6 py-10 text-[#E8DFD0] md:px-12">
             <div className="mx-auto max-w-7xl">
 
-                <header className="mb-10">
-                    <p className="mb-2 text-sm uppercase tracking-[0.3em] text-[#C6A15B]">
-                        Barber Club
-                    </p>
+                {/* Cabeçalho */}
+                <header className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+                    <div>
+                        <p className="mb-2 text-sm uppercase tracking-[0.3em] text-[#C6A15B]">
+                            Barber Club
+                        </p>
 
-                    <h1 className="text-3xl font-bold md:text-4xl">
-                        Dashboard do Barbeiro
-                    </h1>
+                        <h1 className="text-3xl font-bold md:text-4xl">
+                            Dashboard do Barbeiro
+                        </h1>
 
-                    <p className="mt-2 text-[#A39A8C]">
-                        Acompanhe os cortes e agendamentos do dia.
-                    </p>
+                        <p className="mt-2 text-[#A39A8C]">
+                            Acompanhe os cortes e agendamentos do dia.
+                        </p>
+                    </div>
+
+                    <a
+                        href="http://localhost:5173"
+                        className="w-fit rounded-lg border border-[#C6A15B] px-5 py-3 text-sm font-semibold text-[#C6A15B] transition hover:bg-[#C6A15B] hover:text-[#111111]"
+                    >
+                        Voltar ao início
+                    </a>
                 </header>
 
                 {/* Seleção de data */}
