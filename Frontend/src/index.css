@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(70%) sepia(25%) saturate(600%)
+    hue-rotate(5deg) brightness(90%);
+  cursor: pointer;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(70%) sepia(25%) saturate(600%)
+    hue-rotate(5deg) brightness(90%);
+  cursor: pointer;
+}

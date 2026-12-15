@@ -63,6 +63,14 @@ export default function RegisterPage() {
         });
     }
 
+    function mascaraTelefone(valor: string) {
+        return valor
+            .replace(/\D/g, "")
+            .replace(/^(\d{2})(\d)/, "($1) $2")
+            .replace(/(\d{5})(\d)/, "$1-$2")
+            .slice(0, 15);
+    }
+
     return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-[#111111] px-4 py-10">
 
@@ -122,14 +130,16 @@ export default function RegisterPage() {
                     <input
                         type="tel"
                         required
-                        maxLength={20}
+                        maxLength={15}
                         value={telefone}
-                        onChange={(event) => setTelefone(event.target.value)}
+                        onChange={(event) =>
+                            setTelefone(mascaraTelefone(event.target.value))
+                        }
                         placeholder="(00) 00000-0000"
                         className="w-full rounded-md border border-[#44403A] bg-[#111111] px-4 py-3.5 text-sm text-[#E8DFD0] outline-none transition placeholder:text-[#77716A] focus:border-[#C6A15B] focus:ring-1 focus:ring-[#C6A15B]/30"
                     />
                 </div>
- 
+
                 {/* Tipo de usuário */}
                 <div>
                     <label className="mb-2 block text-xs font-bold uppercase tracking-widest text-[#C6A15B]">
@@ -141,8 +151,8 @@ export default function RegisterPage() {
                             type="button"
                             onClick={() => setTipoUsuario("cliente")}
                             className={`rounded-md border py-3 text-sm font-bold transition ${tipoUsuario === "cliente"
-                                    ? "border-[#C6A15B] bg-[#C6A15B] text-[#111111]"
-                                    : "border-[#44403A] bg-[#111111] text-[#A39A8C]"
+                                ? "border-[#C6A15B] bg-[#C6A15B] text-[#111111]"
+                                : "border-[#44403A] bg-[#111111] text-[#A39A8C]"
                                 }`}
                         >
                             Cliente
@@ -152,8 +162,8 @@ export default function RegisterPage() {
                             type="button"
                             onClick={() => setTipoUsuario("barbeiro")}
                             className={`rounded-md border py-3 text-sm font-bold transition ${tipoUsuario === "barbeiro"
-                                    ? "border-[#C6A15B] bg-[#C6A15B] text-[#111111]"
-                                    : "border-[#44403A] bg-[#111111] text-[#A39A8C]"
+                                ? "border-[#C6A15B] bg-[#C6A15B] text-[#111111]"
+                                : "border-[#44403A] bg-[#111111] text-[#A39A8C]"
                                 }`}
                         >
                             Barbeiro

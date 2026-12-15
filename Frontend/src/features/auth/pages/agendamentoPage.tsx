@@ -195,7 +195,7 @@ export default function AgendamentoPage() {
                 min={dataMinima}
                 value={data}
                 onChange={(e) => setData(e.target.value)}
-                className="w-full rounded-lg border border-[#44403A] bg-[#111111] px-4 py-3 text-[#E8DFD0] outline-none focus:border-[#C6A15B]"
+                className="w-full rounded-lg border border-[#44403A] bg-[#111111] px-4 py-3 text-[#E8DFD0] accent-[#C6A15B] outline-none focus:border-[#C6A15B]"
               />
             </div>
 
