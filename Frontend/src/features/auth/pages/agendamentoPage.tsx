@@ -80,7 +80,7 @@ export default function AgendamentoPage() {
       <header className="flex items-center justify-between border-b border-[#44403A] px-6 py-5 md:px-10">
         <button
           onClick={() => navigate("/")}
-          className="text-2xl font-bold tracking-widest text-[#C6A15B]"
+          className="text-2xl font-bold tracking-widest  text-[#C6A15B]"
         >
           BARBER CLUB
         </button>
